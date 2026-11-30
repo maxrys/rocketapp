@@ -40,13 +40,14 @@ struct ProfilePanel: View {
                 PickerCustom<ProfileID>(
                     selected: Binding<ProfileID>(
                         get: { self.profiles.current.ID },
-                        set: { value in self.onChangeProfile(profileID: value) }
+                        set: { value in
+                            _ = self.profiles.setCurrent(value)
+                        }
                     ),
                     items: self.profiles.list,
                     sortedBy: .valueAscending,
                     isPlainListStyle: true,
-                    flexibility: .size(250),
-                    colorSet: Color.profilePanel.picker
+                    flexibility: .size(250)
                 ).overlay(alignment: .trailing) {
                     if (self.profiles.current.ID == ThisApp.EMBEDDED_PROFILE_ID) {
                         Image(systemName: "lock.fill")
@@ -95,10 +96,6 @@ struct ProfilePanel: View {
             background: { Color.profilePanel.buttonBackground },
             size: 25.0
         ) { self.isShowPanelForChange = true }
-    }
-
-    func onChangeProfile(profileID: ProfileID) {
-        _ = self.profiles.setCurrent(profileID)
     }
 
 }
