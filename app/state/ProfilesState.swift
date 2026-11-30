@@ -43,10 +43,10 @@ import SwiftData
 
     private init() {
         self.cache = ProfileValue.modelSelectAll()
-        self.findAntActivateAvailableProfile()
+        self.findAndActivateAvailableProfile()
     }
 
-    private func findAntActivateAvailableProfile() {
+    private func findAndActivateAvailableProfile() {
 
         /* load the last used profileID */
 
@@ -118,7 +118,7 @@ import SwiftData
         if (result) {
             self.cache[ID] = nil
             Logger.customLog("The profile (ID: \(ID)) has been deleted.")
-            self.findAntActivateAvailableProfile()
+            self.findAndActivateAvailableProfile()
             return self.currentID
         }
         return nil
