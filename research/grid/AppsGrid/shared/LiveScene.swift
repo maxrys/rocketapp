@@ -129,8 +129,8 @@ import SpriteKit
     private func hoverMatch(location point: CGPoint) -> HoverMatch {
         let node = self.nodes(at: point).first as? LiveSprite
         let root = node?.chain.root as? LiveRootSprite
-        if let node, let root, node.interactionShape == .rectangle, self.isPointInRectangle(point, in: root) { return .sprite(root, node) }
-        if let node, let root, node.interactionShape == .circle   , self.isPointInCircle   (point, in: root) { return .sprite(root, node) }
+        if let node, let root, root.interactionShape == .rectangle, self.isPointInRectangle(point, in: root) { return .sprite(root, node) }
+        if let node, let root, root.interactionShape == .circle   , self.isPointInCircle   (point, in: root) { return .sprite(root, node) }
         return .none
     }
 

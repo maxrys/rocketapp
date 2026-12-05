@@ -7,10 +7,16 @@ import SpriteKit
 
 class LiveRootSprite: LiveSprite {
 
+    enum InteractionShape {
+        case rectangle
+        case circle
+    }
+
     internal var isDraggable: Bool { false }
     internal var isDroppable: Bool { false }
     internal var acceptTypes: [SKSpriteNode.Type] { [] }
     internal var gridInfo: GridInfo?
+    internal var interactionShape: InteractionShape = .rectangle
 
     internal func onMouseHover(sprite: LiveSprite) {}
     internal func onMouseLeave(sprite: LiveSprite) {}

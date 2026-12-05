@@ -7,11 +7,6 @@ import SpriteKit
 
 class LiveSprite: SKSpriteNode {
 
-    enum InteractionShape {
-        case rectangle
-        case circle
-    }
-
     struct Chain {
 
         private var references: [WeakValue<LiveSprite>] = []
@@ -38,7 +33,6 @@ class LiveSprite: SKSpriteNode {
     internal lazy var chain = Chain(self)
     internal var address = CellAddressValue(raw: 0)
     internal var cursor: NSCursor = .arrow
-    internal var interactionShape: InteractionShape = .rectangle
 
     public init(texture: SKTexture?, parents: [LiveSprite] = []) {
         super.init(texture: texture, color: .clear, size: .zero)
