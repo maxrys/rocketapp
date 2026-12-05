@@ -12,7 +12,7 @@ struct AppGrid: View, BackgroundColorProtocol {
         case emGrid
     }
 
-    static var SCENE_FRAME_DEFAULT = CGRect(
+    static var CAMERA_FRAME_DEFAULT = CGRect(
         minX: 0,
         minY: 0,
         maxX: CGFloat(ThisApp.CELL_SIZE_DEFAULT),
@@ -27,7 +27,7 @@ struct AppGrid: View, BackgroundColorProtocol {
 
     @FocusState private var focusedScene: FocusedScene?
 
-    @State private var sceneFrame = ValueState<CGRect>(Self.SCENE_FRAME_DEFAULT)
+    @State private var cameraFrame = ValueState<CGRect>(Self.CAMERA_FRAME_DEFAULT)
     @State private var isIdle: Bool = true
     @State private var vmGrid: VMGrid!
     @State private var emGrid: EMGrid!
@@ -40,13 +40,13 @@ struct AppGrid: View, BackgroundColorProtocol {
         self._vmGrid = State(
             initialValue: .init(
                 info: gridInfo,
-                sceneFrame: self.sceneFrame
+                cameraFrame: self.cameraFrame
             )
         )
         self._emGrid = State(
             initialValue: .init(
                 info: gridInfo,
-                sceneFrame: self.sceneFrame
+                cameraFrame: self.cameraFrame
             )
         )
     }
@@ -73,25 +73,26 @@ struct AppGrid: View, BackgroundColorProtocol {
         .onChange(of: self.colorScheme   ) { _, _ in                                  self.onChangeBackground()   }
         .onChange(of: self.appState.cells) { oldState, newState in
             self.onChangeData(oldState, newState)
+            self.updateCameraFrame()
         }
         .onChange(of: self.isEditMode.value) { _, isEditMode in
             if (isEditMode)
                  { self.focusedScene = .emGrid }
             else { self.focusedScene = .vmGrid }
-            self.updateSceneFrame()
+            self.updateCameraFrame()
         }
         .task {
+            self.onFirstLaunch()
             if (self.isEditMode.value)
                  { self.focusedScene = .emGrid }
             else { self.focusedScene = .vmGrid }
-            self.updateSceneFrame()
-            self.onFirstLaunch()
+            self.updateCameraFrame()
         }
     }
 
-    private func updateSceneFrame() {
+    private func updateCameraFrame() {
         if (self.isEditMode.value) {
-            self.sceneFrame.value = .init(
+            self.cameraFrame.value = .init(
                 origin: .zero,
                 size: self.gridInfo.sceneSize
             )
@@ -100,14 +101,14 @@ struct AppGrid: View, BackgroundColorProtocol {
                 let pointLT = self.gridInfo.addressToPoint(CellAddressValue(rowNum: bound.minRow, colNum: bound.minCol, sector: 0))
                 let pointRB = self.gridInfo.addressToPoint(CellAddressValue(rowNum: bound.maxRow, colNum: bound.maxCol, sector: 0))
                 let padding = CGFloat(self.gridInfo.cellSize / 2 + self.gridInfo.gridPadding)
-                self.sceneFrame.value = CGRect(
+                self.cameraFrame.value = CGRect(
                     minX: pointLT.x - padding,
                     minY: pointLT.y + padding,
                     maxX: pointRB.x + padding,
                     maxY: pointRB.y - padding
                 )
             } else {
-                self.sceneFrame.value = Self.SCENE_FRAME_DEFAULT
+                self.cameraFrame.value = Self.CAMERA_FRAME_DEFAULT
             }
         }
     }
@@ -131,14 +132,14 @@ struct AppGrid: View, BackgroundColorProtocol {
 
     private func onChangeCellSize(_ value: UInt) {
         self.gridInfo.cellSize = value
-        self.updateSceneFrame()
+        self.updateCameraFrame()
         self.vmGrid?.scene.onChangeCellSize(value)
         self.emGrid?.scene.onChangeCellSize(value)
     }
 
     private func onChangeCellSpacing(_ value: UInt) {
         self.gridInfo.cellSpacing = value
-        self.updateSceneFrame()
+        self.updateCameraFrame()
         self.vmGrid?.scene.onChangeCellSpacing(value)
         self.emGrid?.scene.onChangeCellSpacing(value)
     }
