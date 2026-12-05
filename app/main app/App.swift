@@ -75,17 +75,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let HOVER_ZOOM_DEFAULT: Decimal = 1.2
     static let HOVER_ZOOM_STEP: Decimal = 0.1
 
-    private let profiles   = EnvironmentValues().profilesState
-    private let cells      = EnvironmentValues().cellsState
-    private let isEditMode = EnvironmentValues().isEditMode
+    private let appState     = EnvironmentValues().appState
+    private let processState = EnvironmentValues().processState
+    private let isEditMode   = EnvironmentValues().isEditMode
 
     init() {
         if let url = ModelContainer.shared.configurations.first?.url.path(percentEncoded: false) {
             Logger.customLog("Storage path: \(url)")
         }
         NSWindow.onChangeRect(Self.WINDOW_MAIN_ID) { [self] window in
-            if (self.isEditMode.value) { self.profiles.current.winFrameEditMode = window.frame }
-            else                       { self.profiles.current.winFrameViewMode = window.frame }
+            if (self.isEditMode.value) { self.appState.currentProfile.winFrameEditMode = window.frame }
+            else                       { self.appState.currentProfile.winFrameViewMode = window.frame }
         }
     }
 
@@ -98,7 +98,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     if let window = NSWindow.get(Self.WINDOW_MAIN_ID) {
                         window.backgroundColor = .clear
                         window.alphaValue = 1.0
-                        window.hideTitleButtons(self.profiles.current.isShowWinTitleButtons)
+                        window.hideTitleButtons(self.appState.currentProfile.isShowWinTitleButtons)
                         self.updateWindowFrame(self.isEditMode.value)
                     }
                 }
@@ -112,19 +112,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         .windowStyle(.hiddenTitleBar)
         .restorationBehavior(.disabled)
-        .environment(\.windowBackground    , self.profiles.current.background)
-        .environment(\.windowBackgroundDark, self.profiles.current.backgroundDark)
-        .environment(\.profilesState       , self.profiles)
-        .environment(\.cellsState          , self.cells)
+        .environment(\.windowBackground    , self.appState.currentProfile.background)
+        .environment(\.windowBackgroundDark, self.appState.currentProfile.backgroundDark)
+        .environment(\.appState            , self.appState)
+        .environment(\.processState        , self.processState)
         .environment(\.isEditMode          , self.isEditMode)
         .environment(\.layoutDirection, .leftToRight)
-        .onChange(of: self.profiles.current, { _, value in
-            self.cells.setProfileID(value.ID)
+        .onChange(of: self.appState.currentProfile, { _, value in
             Task { @MainActor in
                 self.updateWindowFrame(self.isEditMode.value)
             }
         })
-        .onChange(of: self.profiles.current.isShowWinTitleButtons) { _, value in
+        .onChange(of: self.appState.currentProfile.isShowWinTitleButtons) { _, value in
             if let window = NSWindow.get(Self.WINDOW_MAIN_ID) {
                 window.hideTitleButtons(value)
             }
@@ -156,8 +155,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateWindowFrame(_ isEditMode: Bool) {
         if let window = NSWindow.get(ThisApp.WINDOW_MAIN_ID) {
-            if (isEditMode) { window.setFrame(self.profiles.current.winFrameEditMode, display: true, animate: true) }
-            else            { window.setFrame(self.profiles.current.winFrameViewMode, display: true, animate: true) }
+            if (isEditMode) { window.setFrame(self.appState.currentProfile.winFrameEditMode, display: true, animate: true) }
+            else            { window.setFrame(self.appState.currentProfile.winFrameViewMode, display: true, animate: true) }
         }
     }
 

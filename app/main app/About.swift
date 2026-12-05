@@ -8,7 +8,7 @@ import SwiftUI
 struct About: View {
 
     @Environment(\.colorScheme) internal var colorScheme
-    @Environment(\.openURL) var openURL
+    @Environment(\.openURL)     internal var openURL
 
     @State private var mainViewSize: CGSize = .zero
 

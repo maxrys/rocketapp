@@ -7,7 +7,7 @@ import SwiftUI
 
 struct Cell_viewMode: View, CellProtocol {
 
-    @Environment(\.cellsState) private var cells
+    @Environment(\.appState) private var appState
 
     internal let ID: CellIDValue
     internal let size: CGFloat
@@ -15,7 +15,7 @@ struct Cell_viewMode: View, CellProtocol {
 
     private var sizeCellMini: CGFloat { self.size / 2 }
     private var value: CellValue? {
-        self.cells.selectCellValue(self.ID)
+        self.appState.cellValueSelect(self.ID)
     }
 
     init(
@@ -103,46 +103,4 @@ struct Cell_viewMode: View, CellProtocol {
         )
     }
 
-}
-
-
-
-/* ############################################################# */
-/* ########################## PREVIEW ########################## */
-/* ############################################################# */
-
-#Preview {
-    @Previewable @State var mockForNone = CellsState.initMock(
-        profileID: ThisApp.PREVIEW_PROFILE_ID
-    )
-
-    @Previewable @State var mockForMain: CellsState = {
-        let data = CellsState.initMock(profileID: ThisApp.PREVIEW_PROFILE_ID)
-        data.insertCellValue(CellIDValue.zero, .main(.init(
-            bundleID: ThisApp.DEMO_BUNDLE_ID,
-            name: ThisApp.DEMO_NAME,
-            path: ThisApp.DEMO_PATH,
-            icon: ThisApp.DEMO_ICON.tiffRepresentation
-        )))
-        return data
-    }()
-
-    @Previewable @State var mockForMini: CellsState = {
-        let data = CellsState.initMock(profileID: ThisApp.PREVIEW_PROFILE_ID)
-        data.insertCellValue(CellIDValue.zero, .mini(.init(
-            cell1Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil),
-            cell2Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil),
-            cell3Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil),
-            cell4Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil)
-        )))
-        return data
-    }()
-
-    Previewer(axis: .horizontal) {
-        Grid(alignment: .center, horizontalSpacing: 0, verticalSpacing: 0) {
-            Cell_viewMode(ID: CellIDValue.zero, size: CGFloat(ThisApp.CELL_SIZE_DEFAULT)).id(1).environment(\.cellsState, mockForNone)
-            Cell_viewMode(ID: CellIDValue.zero, size: CGFloat(ThisApp.CELL_SIZE_DEFAULT)).id(2).environment(\.cellsState, mockForMain)
-            Cell_viewMode(ID: CellIDValue.zero, size: CGFloat(ThisApp.CELL_SIZE_DEFAULT)).id(3).environment(\.cellsState, mockForMini)
-        }.padding(10)
-    }
 }

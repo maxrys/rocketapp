@@ -10,7 +10,7 @@ struct AppIcon_viewMode: View, BackgroundColorProtocol {
     @Environment(\.colorScheme)          internal var colorScheme
     @Environment(\.windowBackground)     internal var background
     @Environment(\.windowBackgroundDark) internal var backgroundDark
-    @Environment(\.profilesState) private var profiles
+    @Environment(\.appState)             internal var appState
 
     @State private var isHovering = false
 
@@ -39,13 +39,13 @@ struct AppIcon_viewMode: View, BackgroundColorProtocol {
             .frame(width: self.size, height: self.size)
             .contentShape(.focusEffect, RoundedRectangle(cornerRadius: self.size / 8))
             .overlay(alignment: .bottom) {
-                if (self.profiles.current.isShowIconTitle) {
+                if (self.appState.currentProfile.isShowIconTitle) {
                     if (self.isHovering) {
                         self.TitleView()
                     }
                 }
             }
-            .hoverBehavior(.scaleEffect(from: 1.0, to: self.profiles.current.iconOnHoverZoom.double))
+            .hoverBehavior(.scaleEffect(from: 1.0, to: self.appState.currentProfile.iconOnHoverZoom.double))
             .onHover { hovering in
                 self.isHovering = hovering
             }.hoverBehavior(.zIndex(to: 1))
