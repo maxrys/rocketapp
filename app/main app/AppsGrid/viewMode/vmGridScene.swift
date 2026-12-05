@@ -93,12 +93,14 @@ import SpriteKit
     }
 
     internal func onChangeCellSize(_ value: UInt) {
+        self.scene?.size = self.info.sceneSize
         self.scene?.children.compactMap { node in node as? WithOnChangeCellSize }.forEach { sprite in
             sprite.onChangeCellSize(value)
         }
     }
 
     internal func onChangeCellSpacing(_ value: UInt) {
+        self.scene?.size = self.info.sceneSize
         self.scene?.children.compactMap { node in node as? WithOnChangeCellSpacing }.forEach { sprite in
             sprite.onChangeCellSpacing(value)
         }

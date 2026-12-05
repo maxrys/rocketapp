@@ -78,13 +78,19 @@ struct AppGrid: View, BackgroundColorProtocol {
                 if (newPhase != .idle && self.isIdle == true) { self.isIdle.toggle() }
             }
         }
-        .onChange(of: self.appState.currentProfile.cellSize       ) { _, value in self.onChangeCellSize(value) }
-        .onChange(of: self.appState.currentProfile.cellSpacing    ) { _, value in self.onChangeCellSpacing(value) }
-        .onChange(of: self.appState.currentProfile.iconOnHoverZoom) { _, value in self.onChangeIconOnHoverZoom(value) }
-        .onChange(of: self.appState.currentProfile.isShowIconTitle) { _, value in self.onChangeIsShowIconTitle(value) }
         .onChange(of: self.background    ) { _, _ in if (self.colorScheme != .dark) { self.onChangeBackground() } }
         .onChange(of: self.backgroundDark) { _, _ in if (self.colorScheme == .dark) { self.onChangeBackground() } }
         .onChange(of: self.colorScheme   ) { _, _ in                                  self.onChangeBackground()   }
+        .onChange(of: self.appState.currentProfile.iconOnHoverZoom) { _, value in self.onChangeIconOnHoverZoom(value) }
+        .onChange(of: self.appState.currentProfile.isShowIconTitle) { _, value in self.onChangeIsShowIconTitle(value) }
+        .onChange(of: self.appState.currentProfile.cellSize) { _, value in
+            self.onChangeCellSize(value)
+            self.updateCameraFrame()
+        }
+        .onChange(of: self.appState.currentProfile.cellSpacing) { _, value in
+            self.onChangeCellSpacing(value)
+            self.updateCameraFrame()
+        }
         .onChange(of: self.appState.cells) { oldState, newState in
             self.onChangeData(oldState, newState)
             self.updateCameraFrame()
@@ -175,14 +181,12 @@ struct AppGrid: View, BackgroundColorProtocol {
 
     private func onChangeCellSize(_ value: UInt) {
         self.gridInfo.cellSize = value
-        self.updateCameraFrame()
         self.vmGrid?.scene.onChangeCellSize(value)
         self.emGrid?.scene.onChangeCellSize(value)
     }
 
     private func onChangeCellSpacing(_ value: UInt) {
         self.gridInfo.cellSpacing = value
-        self.updateCameraFrame()
         self.vmGrid?.scene.onChangeCellSpacing(value)
         self.emGrid?.scene.onChangeCellSpacing(value)
     }

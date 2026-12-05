@@ -17,7 +17,7 @@ import SpriteKit
         self.info = info
         super.init(size: info.sceneSize)
         self.anchorPoint = .zero
-        self.scaleMode = .resizeFill
+        self.scaleMode = .aspectFill
         self.backgroundColor = .clear
     }
 
@@ -116,12 +116,14 @@ import SpriteKit
     }
 
     internal func onChangeCellSize(_ value: UInt) {
+        self.scene?.size = self.info.sceneSize
         self.scene?.children.compactMap { node in node as? WithOnChangeCellSize }.forEach { sprite in
             sprite.onChangeCellSize(value)
         }
     }
 
     internal func onChangeCellSpacing(_ value: UInt) {
+        self.scene?.size = self.info.sceneSize
         self.scene?.children.compactMap { node in node as? WithOnChangeCellSpacing }.forEach { sprite in
             sprite.onChangeCellSpacing(value)
         }
