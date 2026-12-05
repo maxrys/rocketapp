@@ -15,6 +15,7 @@ struct MainScene: View, BackgroundColorProtocol {
     @Environment(\.isEditMode)           internal var isEditMode
 
     @State private var isHovering = false
+    @State private var mainViewSize: CGSize = .zero
 
     private var gridInfo: GridInfo
 
@@ -33,7 +34,8 @@ struct MainScene: View, BackgroundColorProtocol {
                 self.NoOneAppView()
             } else {
                 AppGrid(
-                    gridInfo: self.gridInfo
+                    gridInfo: self.gridInfo,
+                    mainViewSize: self.$mainViewSize
                 )
                 .onTapGesture {
                     if (self.isEditMode.value == false) {
@@ -49,6 +51,9 @@ struct MainScene: View, BackgroundColorProtocol {
             minWidth : self.isEditMode.value ? ThisApp.WINDOW_FRAME_EDIT_MODE_DEFAULT.width  : 300, maxWidth : .infinity,
             minHeight: self.isEditMode.value ? ThisApp.WINDOW_FRAME_EDIT_MODE_DEFAULT.height : 300, maxHeight: .infinity
         )
+        .onGeometryChange(for: CGSize.self) { geometryProxy in geometryProxy.size } action: { size in
+            self.mainViewSize = size
+        }
         .background {
             self.backgroundCurrent().color
         }

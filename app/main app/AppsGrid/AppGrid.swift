@@ -15,8 +15,8 @@ struct AppGrid: View, BackgroundColorProtocol {
     static var CAMERA_FRAME_DEFAULT = CGRect(
         minX: 0,
         minY: 0,
-        maxX: CGFloat(ThisApp.CELL_SIZE_DEFAULT),
-        maxY: CGFloat(ThisApp.CELL_SIZE_DEFAULT)
+        maxX: 1,
+        maxY: 1
     )
 
     @Environment(\.colorScheme)          internal var colorScheme
@@ -33,10 +33,16 @@ struct AppGrid: View, BackgroundColorProtocol {
     @State private var emGrid: EMGrid!
     @State private var hasAppeared = false
 
+    @Binding private var parentSize: CGSize
+
     private var gridInfo: GridInfo
 
-    init(gridInfo: GridInfo) {
+    init(
+        gridInfo: GridInfo,
+        mainViewSize parentSize: Binding<CGSize>
+    ) {
         self.gridInfo = gridInfo
+        self._parentSize = parentSize
         self._vmGrid = State(
             initialValue: .init(
                 info: gridInfo,
@@ -54,8 +60,16 @@ struct AppGrid: View, BackgroundColorProtocol {
     public var body: some View {
         ScrollView([.horizontal, .vertical], showsIndicators: true) {
             ZStack {
-                self.vmGrid.zIndex(self.isEditMode.value ? 0 : 1).opacity(self.isEditMode.value ? 0.0 : 1.0).focusable().focused(self.$focusedScene, equals: .vmGrid)
-                self.emGrid.zIndex(self.isEditMode.value ? 1 : 0).opacity(self.isEditMode.value ? 1.0 : 0.0).focusable().focused(self.$focusedScene, equals: .emGrid)
+                self.vmGrid
+                    .focusable()
+                    .focused(self.$focusedScene, equals: .vmGrid)
+                    .zIndex(self.isEditMode.value ? 0 : 1)
+                    .opacity(self.isEditMode.value ? 0.0 : 1.0)
+                self.emGrid
+                    .focusable()
+                    .focused(self.$focusedScene, equals: .emGrid)
+                    .zIndex(self.isEditMode.value ? 1 : 0)
+                    .opacity(self.isEditMode.value ? 1.0 : 0.0)
             }
         }
         .onScrollPhaseChange { oldPhase, newPhase in
@@ -88,6 +102,9 @@ struct AppGrid: View, BackgroundColorProtocol {
             else { self.focusedScene = .vmGrid }
             self.updateCameraFrame()
         }
+        .onChange(of: self.parentSize) { _, newValue in
+            self.updateCameraFrame()
+        }
     }
 
     private func updateCameraFrame() {
@@ -98,14 +115,40 @@ struct AppGrid: View, BackgroundColorProtocol {
             )
         } else {
             if let bound = self.appState.cells.bounds {
-                let pointLT = self.gridInfo.addressToPoint(CellAddressValue(rowNum: bound.minRow, colNum: bound.minCol, sector: 0))
-                let pointRB = self.gridInfo.addressToPoint(CellAddressValue(rowNum: bound.maxRow, colNum: bound.maxCol, sector: 0))
-                let padding = CGFloat(self.gridInfo.cellSize / 2 + self.gridInfo.gridPadding)
-                self.cameraFrame.value = CGRect(
-                    minX: pointLT.x - padding,
-                    minY: pointLT.y + padding,
-                    maxX: pointRB.x + padding,
-                    maxY: pointRB.y - padding
+                let pointTopLeading = self.gridInfo.addressToPoint(
+                    CellAddressValue(
+                        rowNum: bound.minRow,
+                        colNum: bound.minCol,
+                        sector: 0
+                    )
+                )
+                let pointBottomTrailing = self.gridInfo.addressToPoint(
+                    CellAddressValue(
+                        rowNum: bound.maxRow,
+                        colNum: bound.maxCol,
+                        sector: 0
+                    )
+                )
+                let padding = CGFloat(
+                    self.gridInfo.cellSize / 2 + self.gridInfo.gridPadding
+                )
+                let cameraFrame = CGRect(
+                    minX: pointTopLeading    .x - padding,
+                    minY: pointTopLeading    .y + padding,
+                    maxX: pointBottomTrailing.x + padding,
+                    maxY: pointBottomTrailing.y - padding
+                )
+                let flexedWidth = self.parentSize.width.flexed(
+                    min: cameraFrame.width,
+                    max: cameraFrame.width + 200
+                )
+                let flexedHeight = self.parentSize.height.flexed(
+                    min: cameraFrame.height,
+                    max: cameraFrame.height + 200
+                )
+                self.cameraFrame.value = cameraFrame.extend(
+                    width : flexedWidth,
+                    height: flexedHeight
                 )
             } else {
                 self.cameraFrame.value = Self.CAMERA_FRAME_DEFAULT

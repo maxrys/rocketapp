@@ -35,4 +35,15 @@ extension CGRect {
         "\(self.height)"
     }
 
+    public func extend(width: CGFloat? = nil, height: CGFloat? = nil) -> Self {
+        let newWidth  = width  ?? self.width
+        let newHeight = height ?? self.height
+        return .init(
+            x: midX - newWidth  / 2.0,
+            y: midY - newHeight / 2.0,
+            width : newWidth,
+            height: newHeight
+        )
+    }
+
 }
