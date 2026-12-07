@@ -27,20 +27,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @Environment(\.openWindow) private var openWindow
 
+    static let MOCK_APP_VALUE = AppValue(
+        bundleID: "maxrys.demo",
+        name: "App",
+        path: "file:///Applications/App.app/",
+        icon: nil
+    )
+
+    static let IS_MOCK_INSERTION_ENABLED = false
     static let NOT_APPLICABLE = "—"
     static let CONTAINER_PATH = "~/Library/Containers/maxrys.rocketapp"
 
-    static let DEMO_BUNDLE_ID = "rysmax.demo"
-    static let DEMO_PATH = "file:///System/Applications/Demo Application.app/"
-    static let DEMO_NAME = "Demo Application"
-    static let DEMO_ICON = NSImage(named: "AppIcon")!
-
     static let WINDOW_ABOUT_TITLE_LOCALIZED = String(format: NSLocalizedString("About %@" , comment: ""), NSApplication.appNameLocalized)
     static let WINDOW_ABOUT_ID = "about"
-    static let WINDOW_MAIN_TITLE = "RocketApp"
+    static let WINDOW_MAIN_TITLE_LOCALIZED = NSLocalizedString("RocketApp Launcher", comment: "")
     static let WINDOW_MAIN_ID = "mainGrid"
-    static let WINDOW_FRAME_VIEW_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 400, height: 300)
+
+    static let WINDOW_FRAME_VIEW_MODE_WHEN_NO_APPS_MIN = CGRect(x: 0, y: 0, width: 300, height: 300)
+    static let WINDOW_FRAME_VIEW_MODE_MIN              = CGRect(x: 0, y: 0, width: 100, height: 100)
+    static let WINDOW_FRAME_EDIT_MODE_MIN              = CGRect(x: 0, y: 0, width: 600, height: 300)
+
+    static let WINDOW_FRAME_VIEW_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 300, height: 300)
     static let WINDOW_FRAME_EDIT_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 600, height: 300)
+
     static let WINDOW_BACKGROUND_DEFAULT      = ColorHSBValue(0.55, 0.15, 0.97, 0.70)
     static let WINDOW_BACKGROUND_DARK_DEFAULT = ColorHSBValue(0.67, 0.38, 0.28, 0.70)
 
@@ -48,7 +57,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let MESSAGE_OPEN_SETTINGS = NSLocalizedString("open settings", comment: "")
     static let MESSAGE_SELECT_THIS_APPLICATION = NSLocalizedString("Select this application", comment: "")
 
-    static let PREVIEW_PROFILE_ID: ProfileID = ProfileID.max
     static let EMBEDDED_PROFILE_ID: ProfileID = 0
 
     static let TITLE_DEFAULT: ProfileTitle = "My Profile"
@@ -59,6 +67,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     static let GRID_COLS: UInt8 = 45
     static let GRID_ROWS: UInt8 = 45
+    static let GRID_PADDING: UInt = 20
 
     static let CELL_SIZE_MIN: UInt = 50
     static let CELL_SIZE_MAX: UInt = 150
@@ -71,13 +80,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let CELL_SPACING_STEP: UInt = 5
 
     static let HOVER_ZOOM_MIN: Decimal = 1.0
-    static let HOVER_ZOOM_MAX: Decimal = 1.5
+    static let HOVER_ZOOM_MAX: Decimal = 1.3
     static let HOVER_ZOOM_DEFAULT: Decimal = 1.2
     static let HOVER_ZOOM_STEP: Decimal = 0.1
 
     private let appState     = EnvironmentValues().appState
     private let processState = EnvironmentValues().processState
     private let isEditMode   = EnvironmentValues().isEditMode
+
+    private var gridInfo: GridInfo!
 
     init() {
         if let url = ModelContainer.shared.configurations.first?.url.path(percentEncoded: false) {
@@ -87,11 +98,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if (self.isEditMode.value) { self.appState.currentProfile.winFrameEditMode = window.frame }
             else                       { self.appState.currentProfile.winFrameViewMode = window.frame }
         }
+        self.gridInfo = GridInfo(
+            cellSize            : appState.currentProfile.cellSize,
+            cellSpacing         : appState.currentProfile.cellSpacing,
+            iconOnHoverZoom     : appState.currentProfile.iconOnHoverZoom,
+            isShowIconTitle     : appState.currentProfile.isShowIconTitle,
+            background          : appState.currentProfile.background,
+            onClickApp          : self.onClickApp,
+            onClickAppInsert    : self.onClickAppInsert,
+            onClickAppDelete    : self.onClickAppDelete,
+            onAppDrop           : self.onAppDrop,
+            onAppDropFromOutside: self.onAppDropFromOutside
+        )
     }
 
     public var body: some Scene {
-        Window(Self.WINDOW_MAIN_TITLE, id: Self.WINDOW_MAIN_ID) {
-            MainScene()
+        Window(Self.WINDOW_MAIN_TITLE_LOCALIZED, id: Self.WINDOW_MAIN_ID) {
+            MainScene(gridInfo: self.gridInfo)
                 .ignoresSafeArea(.all)
                 .gesture(WindowDragGesture())
                 .onAppear {
@@ -158,6 +181,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if (isEditMode) { window.setFrame(self.appState.currentProfile.winFrameEditMode, display: true, animate: true) }
             else            { window.setFrame(self.appState.currentProfile.winFrameViewMode, display: true, animate: true) }
         }
+    }
+
+    private func onClickApp(address: CellAddressValue) {
+        if let appValue = self.appState.appValueSelect(address.toCellID(), from: address.tokeyPath()) {
+            if let appURL = URL(string: appValue.path) {
+                NSWindow.hideWithAnimation(ThisApp.WINDOW_MAIN_ID)
+                NSApplication.open(appURL)
+            }
+        }
+    }
+
+    private func onClickAppInsert(address: CellAddressValue) {
+        if (Self.IS_MOCK_INSERTION_ENABLED) {
+            self.appState.appValueInsert(address.toCellID(), ThisApp.MOCK_APP_VALUE, to: address.tokeyPath())
+        } else if let appValue = AppValue.fromDialog() {
+            self.appState.appValueInsert(address.toCellID(), appValue, to: address.tokeyPath())
+        }
+    }
+
+    private func onClickAppDelete(address: CellAddressValue) {
+        self.appState.appValueDelete(address.toCellID(), from: address.tokeyPath())
+    }
+
+    private func onAppDrop(from: CellAddressValue, to: CellAddressValue) {
+        guard (0...4).contains(from.sector) else { return }
+        guard (0...4).contains(to  .sector) else { return }
+        if let appValue = self.appState.appValueSelect(from.toCellID(), from: from.tokeyPath()) {
+            self.appState.appValueDelete(from.toCellID(), from: from.tokeyPath())
+            self.appState.appValueInsert(to.toCellID(), appValue, to: to.tokeyPath())
+        }
+    }
+
+    private func onAppDropFromOutside(to: CellAddressValue, appValue: AppValue) {
+        self.appState.appValueInsert(to.toCellID(), appValue, to: to.tokeyPath())
     }
 
 }

@@ -8,6 +8,7 @@ import SwiftUI
 struct ControlPanel: View {
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.appState)    private var appState
     @Environment(\.isEditMode)  private var isEditMode
 
     public var body: some View {
