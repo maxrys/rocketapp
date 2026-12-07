@@ -21,6 +21,10 @@ extension Numeric {
         )
     }
 
+    func flexed(min: Self, max: Self) -> Self where Self: Comparable {
+        Swift.max(min, Swift.min(max, self))
+    }
+
 }
 
 extension Numeric where Self == Decimal {

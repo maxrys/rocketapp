@@ -9,6 +9,15 @@ extension CGRect {
 
     static private let ENCODING_SEPARATOR = "|"
 
+    init(minX: CGFloat, minY: CGFloat, maxX: CGFloat, maxY: CGFloat) {
+        self.init(
+            x: minX,
+            y: minY,
+            width : maxX - minX,
+            height: maxY - minY
+        )
+    }
+
     init?(decode from: String) {
         let parts = from.split(separator: Self.ENCODING_SEPARATOR)
         guard parts.count == 4,
@@ -24,6 +33,17 @@ extension CGRect {
         "\(self.minY  )" + Self.ENCODING_SEPARATOR +
         "\(self.width )" + Self.ENCODING_SEPARATOR +
         "\(self.height)"
+    }
+
+    public func extend(width: CGFloat? = nil, height: CGFloat? = nil) -> Self {
+        let newWidth  = width  ?? self.width
+        let newHeight = height ?? self.height
+        return .init(
+            x: midX - newWidth  / 2.0,
+            y: midY - newHeight / 2.0,
+            width : newWidth,
+            height: newHeight
+        )
     }
 
 }
