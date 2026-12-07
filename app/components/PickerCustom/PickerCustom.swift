@@ -8,6 +8,7 @@ import SwiftUI
 struct PickerCustom<Key>: View where Key: Hashable & Comparable {
 
     @Environment(\.isEnabled) private var isEnabled
+
     @Binding fileprivate var selectedKey: Key
     @State fileprivate var isOpened = false
 

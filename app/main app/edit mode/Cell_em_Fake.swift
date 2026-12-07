@@ -44,39 +44,3 @@ struct Cell_editMode_Fake: View, BackgroundColorProtocol {
     }
 
 }
-
-
-
-/* ############################################################# */
-/* ########################## PREVIEW ########################## */
-/* ############################################################# */
-
-#Preview {
-    @Previewable @State var mockForNone = CellsState.initMock(profileID: ThisApp.PREVIEW_PROFILE_ID)
-    let size: CGFloat = 300
-    /* overlap */
-    ZStack {
-        Cell_editMode_Fake(
-            size: size,
-            color1: .red,
-            color2: .blue
-        )
-        Cell_editMode(
-            ID: CellIDValue.zero,
-            size: size,
-            isVisible: true
-        ).environment(\.cellsState, mockForNone).opacity(0.5)
-    }
-    ZStack {
-        Cell_editMode(
-            ID: CellIDValue.zero,
-            size: size,
-            isVisible: true
-        ).environment(\.cellsState, mockForNone)
-        Cell_editMode_Fake(
-            size: size,
-            color1: .red,
-            color2: .blue
-        ).opacity(0.5)
-    }
-}

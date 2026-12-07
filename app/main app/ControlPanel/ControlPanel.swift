@@ -7,10 +7,8 @@ import SwiftUI
 
 struct ControlPanel: View {
 
-    @Environment(\.colorScheme)   private var colorScheme
-    @Environment(\.profilesState) private var profiles
-    @Environment(\.cellsState)    private var cells
-    @Environment(\.isEditMode)    private var isEditMode
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isEditMode)  private var isEditMode
 
     public var body: some View {
         ProfilePanel()

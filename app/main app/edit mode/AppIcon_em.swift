@@ -13,7 +13,7 @@ struct AppIcon_editMode: View, BackgroundColorProtocol {
     @Environment(\.colorScheme)          internal var colorScheme
     @Environment(\.windowBackground)     internal var background
     @Environment(\.windowBackgroundDark) internal var backgroundDark
-    @Environment(\.profilesState) private var profiles
+    @Environment(\.appState)             internal var appState
 
     @State private var isHovering = false
 
@@ -54,7 +54,7 @@ struct AppIcon_editMode: View, BackgroundColorProtocol {
                 }
             }
             .overlay(alignment: .bottom) {
-                if (self.profiles.current.isShowIconTitle) {
+                if (self.appState.currentProfile.isShowIconTitle) {
                     if (self.isHovering) {
                         self.TitleView()
                     }

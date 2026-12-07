@@ -5,14 +5,12 @@
 
 import SwiftUI
 
-struct EnvironmentKey_ProfilesState: EnvironmentKey {
-    static let defaultValue = ProfilesState.shared
+struct EnvironmentKey_AppState: EnvironmentKey {
+    static let defaultValue = AppState.shared
 }
 
-struct EnvironmentKey_CellsState: EnvironmentKey {
-    static let defaultValue: CellsState = CellsState.initShared(
-        profileID: EnvironmentValues().profilesState.current.ID
-    )
+struct EnvironmentKey_ProcessState: EnvironmentKey {
+    static let defaultValue = ProcessState.shared
 }
 
 struct EnvironmentKey_isEditMode: EnvironmentKey {
@@ -29,14 +27,14 @@ struct EnvironmentKey_windowBackgroundDark: EnvironmentKey {
 
 extension EnvironmentValues {
 
-    var profilesState: ProfilesState {
-        get { self[EnvironmentKey_ProfilesState.self] }
-        set { self[EnvironmentKey_ProfilesState.self] = newValue }
+    var appState: AppState {
+        get { self[EnvironmentKey_AppState.self] }
+        set { self[EnvironmentKey_AppState.self] = newValue }
     }
 
-    var cellsState: CellsState {
-        get { self[EnvironmentKey_CellsState.self] }
-        set { self[EnvironmentKey_CellsState.self] = newValue }
+    var processState: ProcessState {
+        get { self[EnvironmentKey_ProcessState.self] }
+        set { self[EnvironmentKey_ProcessState.self] = newValue }
     }
 
     var isEditMode: ValueState<Bool> {

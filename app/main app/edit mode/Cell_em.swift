@@ -12,7 +12,7 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
     @Environment(\.colorScheme)          internal var colorScheme
     @Environment(\.windowBackground)     internal var background
     @Environment(\.windowBackgroundDark) internal var backgroundDark
-    @Environment(\.cellsState) private var cells
+    @Environment(\.appState)             internal var appState
 
     internal let ID: CellIDValue
     internal let size: CGFloat
@@ -23,7 +23,7 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
     private var sizeCellMiniButton: CGFloat { self.sizeCellMini * 0.4 }
 
     private var value: CellValue? {
-        self.cells.selectCellValue(self.ID)
+        self.appState.cellValueSelect(self.ID)
     }
 
     private var isCellWithValue: Bool {
@@ -95,7 +95,7 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
                 case .none:
                     self.ButtonInsertView(self.sizeCellMainButton) {
                         if let appValue = AppValue.fromDialog() {
-                            self.cells.insertAppValue(self.ID, appValue)
+                            self.appState.appValueInsert(self.ID, appValue)
                         }
                     }
                 case .main(let appValue):
@@ -104,10 +104,10 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
                         icon: appValue.resolvedIcon,
                         size: self.size,
                         onDelete: {
-                            self.cells.deleteAppValue(self.ID)
+                            self.appState.appValueDelete(self.ID)
                         }
                     )
-                    .onDrag({ self.cells.onDrag(self.ID) }, preview: {
+                    .onDrag({ self.appState.onDrag(self.ID) }, preview: {
                         self.dragIcon(appValue)
                     })
                 default:
@@ -125,7 +125,7 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
                 case .none:
                     self.ButtonInsertView(self.sizeCellMiniButton, to: keyPath) {
                         if let appValue = AppValue.fromDialog() {
-                            self.cells.insertAppValue(self.ID, appValue, to: keyPath)
+                            self.appState.appValueInsert(self.ID, appValue, to: keyPath)
                         }
                     }
                 case .mini(let miniGrid):
@@ -135,16 +135,16 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
                             icon: appValue.resolvedIcon,
                             size: self.sizeCellMini,
                             onDelete: {
-                                self.cells.deleteAppValue(self.ID, from: keyPath)
+                                self.appState.appValueDelete(self.ID, from: keyPath)
                             }
                         )
-                        .onDrag({ self.cells.onDrag(self.ID, from: keyPath) }, preview: {
+                        .onDrag({ self.appState.onDrag(self.ID, from: keyPath) }, preview: {
                             self.dragIcon(appValue)
                         })
                     } else {
                         self.ButtonInsertView(self.sizeCellMiniButton, to: keyPath) {
                             if let appValue = AppValue.fromDialog() {
-                                self.cells.insertAppValue(self.ID, appValue, to: keyPath)
+                                self.appState.appValueInsert(self.ID, appValue, to: keyPath)
                             }
                         }
                     }
@@ -168,52 +168,9 @@ struct Cell_editMode: View, CellProtocol, BackgroundColorProtocol {
             size: size,
             onClick: onClick,
             onDrop: { providers in
-                self.cells.onDrop(self.ID, providers, to: keyPath)
+                self.appState.onDrop(self.ID, providers, to: keyPath)
             }
         )
     }
 
-}
-
-
-
-/* ############################################################# */
-/* ########################## PREVIEW ########################## */
-/* ############################################################# */
-
-#Preview {
-    @Previewable @State var mockForNone = CellsState.initMock(
-        profileID: ThisApp.PREVIEW_PROFILE_ID
-    )
-
-    @Previewable @State var mockForMain: CellsState = {
-        let data = CellsState.initMock(profileID: ThisApp.PREVIEW_PROFILE_ID)
-        data.insertCellValue(CellIDValue.zero, .main(.init(
-            bundleID: ThisApp.DEMO_BUNDLE_ID,
-            name: ThisApp.DEMO_NAME,
-            path: ThisApp.DEMO_PATH,
-            icon: ThisApp.DEMO_ICON.tiffRepresentation
-        )))
-        return data
-    }()
-
-    @Previewable @State var mockForMini: CellsState = {
-        let data = CellsState.initMock(profileID: ThisApp.PREVIEW_PROFILE_ID)
-        data.insertCellValue(CellIDValue.zero, .mini(.init(
-            cell1Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil),
-            cell2Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil),
-            cell3Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil),
-            cell4Value: .init(bundleID: ThisApp.DEMO_BUNDLE_ID, name: ThisApp.DEMO_NAME, path: ThisApp.DEMO_PATH, icon: nil)
-        )))
-        return data
-    }()
-
-    Previewer(axis: .horizontal) {
-        Grid(alignment: .center, horizontalSpacing: 0, verticalSpacing: 0) {
-            Cell_editMode_Fake(size: CGFloat(ThisApp.CELL_SIZE_DEFAULT)).id(1)
-            Cell_editMode(ID: CellIDValue.zero, size: CGFloat(ThisApp.CELL_SIZE_DEFAULT), isVisible: true).id(2).environment(\.cellsState, mockForNone)
-            Cell_editMode(ID: CellIDValue.zero, size: CGFloat(ThisApp.CELL_SIZE_DEFAULT), isVisible: true).id(3).environment(\.cellsState, mockForMain)
-            Cell_editMode(ID: CellIDValue.zero, size: CGFloat(ThisApp.CELL_SIZE_DEFAULT), isVisible: true).id(4).environment(\.cellsState, mockForMini)
-        }.padding(10)
-    }
 }

@@ -3,6 +3,7 @@
 /* ### Copyright © 2026 Maxim Rysevets. All rights reserved. ### */
 /* ############################################################# */
 
+import os
 import SwiftUI
 
 struct ProfilePanel: View {
@@ -11,7 +12,7 @@ struct ProfilePanel: View {
     @State private var isShowPanelForChange = false
 
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.profilesState) private var profiles
+    @Environment(\.appState)    private var appState
 
     public var body: some View {
         HStack {
@@ -39,17 +40,17 @@ struct ProfilePanel: View {
 
                 PickerCustom<ProfileID>(
                     selected: Binding<ProfileID>(
-                        get: { self.profiles.current.ID },
+                        get: { self.appState.currentProfile.ID },
                         set: { value in
-                            _ = self.profiles.setCurrent(value)
+                            _ = self.appState.profileSetCurrent(value, kind: .existing)
                         }
                     ),
-                    items: self.profiles.list,
+                    items: self.appState.profilesList,
                     sortedBy: .valueAscending,
                     isPlainListStyle: true,
                     flexibility: .size(250)
                 ).overlay(alignment: .trailing) {
-                    if (self.profiles.current.ID == ThisApp.EMBEDDED_PROFILE_ID) {
+                    if (self.appState.currentProfile.ID == ThisApp.EMBEDDED_PROFILE_ID) {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 10))
                             .background(

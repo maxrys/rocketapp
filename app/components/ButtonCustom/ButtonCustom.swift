@@ -8,7 +8,7 @@ import SwiftUI
 struct ButtonCustom: View {
 
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isEnabled)   private var isEnabled
 
     private let text: String?
     private let icon: Image?

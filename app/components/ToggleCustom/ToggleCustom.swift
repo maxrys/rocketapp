@@ -67,6 +67,7 @@ struct ToggleCustom: View {
 fileprivate struct ToggleCustom_Switcher: View {
 
     @Environment(\.colorScheme) private var colorScheme
+
     @Binding fileprivate var isOn: Bool
 
     private let size: CGSize
