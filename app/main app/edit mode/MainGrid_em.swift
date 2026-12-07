@@ -7,8 +7,7 @@ import SwiftUI
 
 struct MainGrid_editMode: View {
 
-    @Environment(\.profilesState) private var profiles
-    @Environment(\.cellsState)    private var cells
+    @Environment(\.appState) private var appState
 
     private let cellSize: CGFloat
     private let cellSpacing: CGFloat
@@ -23,7 +22,7 @@ struct MainGrid_editMode: View {
 
     private var gridSource: GridCustom.DataSource {
         var result = GridCustom.DataSource()
-        if let bounds = self.cells.data.bounds {
+        if let bounds = self.appState.cells.bounds {
             for rowNum in 0 ... (bounds.maxRow + 3).fixBounds(max: ThisApp.GRID_ROWS - 1) {
             for colNum in 0 ... (bounds.maxCol + 3).fixBounds(max: ThisApp.GRID_COLS - 1) {
                 let cellID = CellIDValue(rowNum: rowNum, colNum: colNum)
@@ -48,8 +47,8 @@ struct MainGrid_editMode: View {
             data: self.gridSource,
             cellSize: self.cellSize,
             cellSpacing: self.cellSpacing,
-            isSticky: self.profiles.current.isStickyGrid,
-            gridType: profiles.current.isShowIconTitle ?
+            isSticky: self.appState.currentProfile.isStickyGrid,
+            gridType: appState.currentProfile.isShowIconTitle ?
                 .grid :
                 .lazyVGrid
         )

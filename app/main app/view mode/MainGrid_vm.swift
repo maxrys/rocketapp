@@ -7,8 +7,7 @@ import SwiftUI
 
 struct MainGrid_viewMode: View {
 
-    @Environment(\.profilesState) private var profiles
-    @Environment(\.cellsState)    private var cells
+    @Environment(\.appState) private var appState
 
     private let cellSize: CGFloat
     private let cellSpacing: CGFloat
@@ -23,7 +22,7 @@ struct MainGrid_viewMode: View {
 
     private var gridSource: GridCustom.DataSource {
         var result = GridCustom.DataSource()
-        for (cellID, _) in self.cells.data {
+        for (cellID, _) in self.appState.cells {
             result[cellID] = Cell_viewMode(
                 ID: cellID,
                 size: self.cellSize
@@ -37,8 +36,8 @@ struct MainGrid_viewMode: View {
             data: self.gridSource,
             cellSize: self.cellSize,
             cellSpacing: self.cellSpacing,
-            isSticky: self.profiles.current.isStickyGrid,
-            gridType: profiles.current.isShowIconTitle ?
+            isSticky: self.appState.currentProfile.isStickyGrid,
+            gridType: appState.currentProfile.isShowIconTitle ?
                 .grid :
                 .lazyVGrid
         )

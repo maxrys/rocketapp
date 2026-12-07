@@ -11,7 +11,7 @@ struct Cell_editMode_ButtonInsert: View, BackgroundColorProtocol {
     @Environment(\.colorScheme)          internal var colorScheme
     @Environment(\.windowBackground)     internal var background
     @Environment(\.windowBackgroundDark) internal var backgroundDark
-    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isEnabled)            internal var isEnabled
 
     @State private var isHovering = false
 

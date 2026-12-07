@@ -10,28 +10,28 @@ struct MainScene: View, BackgroundColorProtocol {
     @Environment(\.colorScheme)          internal var colorScheme
     @Environment(\.windowBackground)     internal var background
     @Environment(\.windowBackgroundDark) internal var backgroundDark
-    @Environment(\.profilesState)        internal var profiles
-    @Environment(\.cellsState)           internal var cells
+    @Environment(\.appState)             internal var appState
+    @Environment(\.processState)         internal var processState
     @Environment(\.isEditMode)           internal var isEditMode
 
     @State private var isHovering = false
 
     private var frameMinSizeViewMode: CGFloat {
-        CGFloat(self.profiles.current.cellSize) + CGFloat(self.profiles.current.cellSpacing) * 2
+        CGFloat(self.appState.currentProfile.cellSize) + CGFloat(self.appState.currentProfile.cellSpacing) * 2
     }
 
     public var body: some View {
         VStack(spacing: 0) {
 
             if (self.isEditMode.value == false) {
-                if (self.cells.isEmpty) {
+                if (self.appState.cellsIsEmpty) {
                     self.NoOneAppView()
                 } else {
                     MainGrid_viewMode(
-                        cellSize   : CGFloat(self.profiles.current.cellSize),
-                        cellSpacing: CGFloat(self.profiles.current.cellSpacing)
+                        cellSize   : CGFloat(self.appState.currentProfile.cellSize),
+                        cellSpacing: CGFloat(self.appState.currentProfile.cellSpacing)
                     ).onTapGesture {
-                        if (self.profiles.current.isHideOnMisclick) {
+                        if (self.appState.currentProfile.isHideOnMisclick) {
                             NSWindow.hideWithAnimation(ThisApp.WINDOW_MAIN_ID)
                         }
                     }
@@ -42,8 +42,8 @@ struct MainScene: View, BackgroundColorProtocol {
                 ControlPanel()
                     .zIndex(1)
                 MainGrid_editMode(
-                    cellSize   : CGFloat(self.profiles.current.cellSize),
-                    cellSpacing: CGFloat(self.profiles.current.cellSpacing)
+                    cellSize   : CGFloat(self.appState.currentProfile.cellSize),
+                    cellSpacing: CGFloat(self.appState.currentProfile.cellSpacing)
                 )
             }
 
@@ -61,8 +61,8 @@ struct MainScene: View, BackgroundColorProtocol {
             }
         }
         .overlay {
-            if (self.cells.isAuditInProgress) {
-                self.AuditPanelView()
+            if (self.processState.inProgress) {
+                ProcessPanel()
             }
         }
         .onHover { isHovering in
@@ -93,39 +93,6 @@ struct MainScene: View, BackgroundColorProtocol {
                 .pointerStyle(.link)
             }.padding(20)
         }.padding(20)
-    }
-
-    @ViewBuilder private func AuditPanelView() -> some View {
-        Color(self.colorScheme == .dark ? .white : .black).opacity(0.3)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .overlay {
-                VStack(spacing: 10) {
-                    ProgressCustom(value: self.cells.auditProgress)
-                        .shadow(
-                            color: .black.opacity(0.5),
-                            radius: 5.0
-                        )
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 10) {
-                            ForEach(self.cells.auditReport, id: \.self) { reportLine in
-                                Text(reportLine)
-                                    .font(.system(size: 12, design: .monospaced))
-                            }
-                        }
-                        .padding(10)
-                        .background(
-                            self.colorScheme == .dark ?
-                                .black.opacity(0.5) :
-                                .white.opacity(0.5)
-                        )
-                        .clipShape(
-                            RoundedRectangle(cornerRadius: 10)
-                        )
-                    }
-                }
-                .padding(50)
-                .padding(.top, 50)
-            }
     }
 
     @ViewBuilder fileprivate func ButtonOpenSettingsView() -> some View {
