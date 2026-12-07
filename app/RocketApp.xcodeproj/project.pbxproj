@@ -38,6 +38,7 @@
 		5075014E2EF7FDCC00624409 /* ProfilePanelForAppend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5075014D2EF7FDCC00624409 /* ProfilePanelForAppend.swift */; };
 		507501602EF9593400624409 /* ResultBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5075015F2EF9593400624409 /* ResultBuilder.swift */; };
 		507501622EF9645700624409 /* Array.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507501612EF9645700624409 /* Array.swift */; };
+		5076858A30C6CBF90018AF93 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5076858930C6CBF90018AF93 /* Assets.xcassets */; };
 		508150732E81334600E12175 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508150712E81334600E12175 /* App.swift */; };
 		5081507D2E84011F00E12175 /* _types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5081507C2E84011F00E12175 /* _types.swift */; };
 		5081508A2E895B5A00E12175 /* ControlPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508150892E895B5A00E12175 /* ControlPanel.swift */; };
@@ -149,6 +150,7 @@
 		5075014D2EF7FDCC00624409 /* ProfilePanelForAppend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePanelForAppend.swift; sourceTree = "<group>"; };
 		5075015F2EF9593400624409 /* ResultBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultBuilder.swift; sourceTree = "<group>"; };
 		507501612EF9645700624409 /* Array.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Array.swift; sourceTree = "<group>"; };
+		5076858930C6CBF90018AF93 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		508150712E81334600E12175 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		5081507C2E84011F00E12175 /* _types.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _types.swift; sourceTree = "<group>"; };
 		508150892E895B5A00E12175 /* ControlPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
@@ -245,8 +247,8 @@
 			isa = PBXGroup;
 			children = (
 				508150712E81334600E12175 /* App.swift */,
-				5055072B2FC46F73007DB93D /* About.swift */,
 				50EE8B972ECDEE98002DFEA5 /* MainScene.swift */,
+				5076858830C6CBE90018AF93 /* About */,
 				50CE9FCF2F4718EA001006CF /* ControlPanel */,
 				50CE9FCA2F4717F9001006CF /* ProfilePanel */,
 				50E9DA8A30BC805900F79D8E /* AppsGrid */,
@@ -377,6 +379,15 @@
 				501D4DEC2EBFC84B00919AB9 /* ToggleCustom.swift */,
 			);
 			path = ToggleCustom;
+			sourceTree = "<group>";
+		};
+		5076858830C6CBE90018AF93 /* About */ = {
+			isa = PBXGroup;
+			children = (
+				5055072B2FC46F73007DB93D /* About.swift */,
+				5076858930C6CBF90018AF93 /* Assets.xcassets */,
+			);
+			path = About;
 			sourceTree = "<group>";
 		};
 		508150582E81330E00E12175 = {
@@ -656,6 +667,7 @@
 			files = (
 				5013DB712E9E6EA900BEDC5E /* Assets.xcassets in Resources */,
 				50D6EC9E3086A2630090411A /* embeddedApps.plist in Resources */,
+				5076858A30C6CBF90018AF93 /* Assets.xcassets in Resources */,
 				50CEA0A92F4C576F001006CF /* InfoPlist.xcstrings in Resources */,
 				50CE723D2EE9687300FE3282 /* Localizable.xcstrings in Resources */,
 				50E9DA9930BC805900F79D8E /* Assets.xcassets in Resources */,

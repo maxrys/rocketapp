@@ -5,10 +5,38 @@
 
 import SwiftUI
 
-struct About: View {
+struct AboutScene: Scene {
 
-    @Environment(\.colorScheme) internal var colorScheme
-    @Environment(\.openURL)     internal var openURL
+    static let WINDOW_ABOUT_ID = "about"
+    static let WINDOW_ABOUT_TITLE_LOCALIZED = String(format: NSLocalizedString("About %@" , comment: ""), NSApplication.appNameLocalized)
+
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some Scene {
+        Window(Self.WINDOW_ABOUT_TITLE_LOCALIZED, id: Self.WINDOW_ABOUT_ID) {
+            AboutView()
+                .windowChamelionBackground(
+                    windowID: Self.WINDOW_ABOUT_ID,
+                    isIgnoreSafeArea: false
+                )
+        }
+        .windowResizability(.contentSize)
+        .restorationBehavior(.disabled)
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button(Self.WINDOW_ABOUT_TITLE_LOCALIZED) {
+                    self.openWindow(id: Self.WINDOW_ABOUT_ID)
+                }
+            }
+        }
+    }
+
+}
+
+fileprivate struct AboutView: View {
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openURL)     private var openURL
 
     @State private var mainViewSize: CGSize = .zero
 
@@ -25,10 +53,6 @@ struct About: View {
                     self.mainViewSize = size
                 }
         }
-        .windowChamelionBackground(
-            windowID: ThisApp.WINDOW_ABOUT_ID,
-            isIgnoreSafeArea: false
-        )
     }
 
     @ViewBuilder private func IconView(_ size: CGFloat) -> some View {
@@ -143,7 +167,7 @@ struct About_Previews: PreviewProvider {
 
     static var previews: some View {
         Previewer(spacing: 0) {
-            About()
+            AboutView()
                 .padding(1)
                 .background(Color.blue)
                 .frame(width: 600)
