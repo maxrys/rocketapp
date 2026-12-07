@@ -73,15 +73,13 @@ extension View {
 
     @ViewBuilder func windowChamelionBackground(
         windowID                   : String? = nil,
+        isIgnoreSafeArea           : Bool = true,
         backgroundTint             : Color = .NS[.windowBackgroundColor].opacity(0.7),
         backgroundTintDark         : Color = .NS[.windowBackgroundColor].opacity(0.7),
         backgroundColorFallback    : Color = .NS[.windowBackgroundColor],
-        backgroundColorDarkFallback: Color = .NS[.windowBackgroundColor],
-        isIgnoreSafeArea: Bool = true
+        backgroundColorDarkFallback: Color = .NS[.windowBackgroundColor]
     ) -> some View {
-        self.ignoresSafeArea(
-                isIgnore: isIgnoreSafeArea
-            )
+        self.ignoresSafeArea(isIgnore: isIgnoreSafeArea)
             .background(
                 ChamelionBackground(
                     backgroundTint             : backgroundTint,

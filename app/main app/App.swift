@@ -38,10 +38,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let NOT_APPLICABLE = "—"
     static let CONTAINER_PATH = "~/Library/Containers/maxrys.rocketapp"
 
-    static let WINDOW_ABOUT_TITLE_LOCALIZED = String(format: NSLocalizedString("About %@" , comment: ""), NSApplication.appNameLocalized)
-    static let WINDOW_ABOUT_ID = "about"
-    static let WINDOW_MAIN_TITLE_LOCALIZED = NSLocalizedString("RocketApp Launcher", comment: "")
     static let WINDOW_MAIN_ID = "mainGrid"
+    static let WINDOW_MAIN_TITLE_LOCALIZED = NSLocalizedString("RocketApp Launcher", comment: "")
 
     static let WINDOW_FRAME_VIEW_MODE_WHEN_NO_APPS_MIN = CGRect(x: 0, y: 0, width: 300, height: 300)
     static let WINDOW_FRAME_VIEW_MODE_MIN              = CGRect(x: 0, y: 0, width: 100, height: 100)
@@ -164,16 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
-        Window(Self.WINDOW_ABOUT_TITLE_LOCALIZED, id: Self.WINDOW_ABOUT_ID) { About() }
-            .windowResizability(.contentSize)
-            .restorationBehavior(.disabled)
-            .commands {
-                CommandGroup(replacing: .appInfo) {
-                    Button(Self.WINDOW_ABOUT_TITLE_LOCALIZED) {
-                        openWindow(id: Self.WINDOW_ABOUT_ID)
-                    }
-                }
-            }
+        AboutScene()
     }
 
     private func updateWindowFrame(_ isEditMode: Bool) {
