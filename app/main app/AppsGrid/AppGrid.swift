@@ -27,6 +27,7 @@ struct AppGrid: View, BackgroundColorProtocol {
 
     @FocusState private var focusedScene: FocusedScene?
 
+    @State private var scrollPosition: ScrollPosition = ScrollPosition()
     @State private var cameraFrame = ValueState<CGRect>(Self.CAMERA_FRAME_DEFAULT)
     @State private var isIdle: Bool = true
     @State private var vmGrid: VMGrid!
@@ -76,6 +77,7 @@ struct AppGrid: View, BackgroundColorProtocol {
             self.gridInfo.onMisclick()
         }
      // .scrollBounceBehavior(.basedOnSize, axes: [.horizontal, .vertical])
+        .scrollPosition(self.$scrollPosition)
         .onScrollPhaseChange { oldPhase, newPhase in
             if (newPhase != oldPhase) {
                 if (newPhase == .idle && self.isIdle != true) { self.isIdle.toggle() }
@@ -107,6 +109,7 @@ struct AppGrid: View, BackgroundColorProtocol {
                  { self.focusedScene = .emGrid }
             else { self.focusedScene = .vmGrid }
             self.updateCameraFrame()
+            self.updateScrollPosition()
         }
         .task {
             self.onFirstLaunch()
@@ -114,6 +117,31 @@ struct AppGrid: View, BackgroundColorProtocol {
                  { self.focusedScene = .emGrid }
             else { self.focusedScene = .vmGrid }
             self.updateCameraFrame()
+        }
+    }
+
+    private func updateScrollPosition() {
+        if let bound = self.appState.cells.bounds {
+            let pointTopLeading = self.gridInfo.addressToPoint(
+                CellAddressValue(
+                    rowNum: bound.minRow,
+                    colNum: bound.minCol,
+                    sector: 0
+                )
+            )
+            Task {
+                self.scrollPosition.scrollTo(
+                    x:                                  pointTopLeading.x - 100,
+                    y: self.gridInfo.sceneSize.height - pointTopLeading.y - 100,
+                )
+            }
+        } else {
+            Task {
+                self.scrollPosition.scrollTo(
+                    x: 0,
+                    y: 0,
+                )
+            }
         }
     }
 
