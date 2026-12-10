@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "windowButton-zoom.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

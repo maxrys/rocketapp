@@ -39,6 +39,8 @@
 		507501602EF9593400624409 /* ResultBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5075015F2EF9593400624409 /* ResultBuilder.swift */; };
 		507501622EF9645700624409 /* Array.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507501612EF9645700624409 /* Array.swift */; };
 		5076858A30C6CBF90018AF93 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5076858930C6CBF90018AF93 /* Assets.xcassets */; };
+		5076859730C82B790018AF93 /* WindowButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5076859630C82B790018AF93 /* WindowButton.swift */; };
+		5076859B30C963E40018AF93 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5076859A30C963E40018AF93 /* Assets.xcassets */; };
 		508150732E81334600E12175 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508150712E81334600E12175 /* App.swift */; };
 		5081507D2E84011F00E12175 /* _types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5081507C2E84011F00E12175 /* _types.swift */; };
 		5081508A2E895B5A00E12175 /* ControlPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508150892E895B5A00E12175 /* ControlPanel.swift */; };
@@ -151,6 +153,8 @@
 		5075015F2EF9593400624409 /* ResultBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultBuilder.swift; sourceTree = "<group>"; };
 		507501612EF9645700624409 /* Array.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Array.swift; sourceTree = "<group>"; };
 		5076858930C6CBF90018AF93 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5076859630C82B790018AF93 /* WindowButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowButton.swift; sourceTree = "<group>"; };
+		5076859A30C963E40018AF93 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		508150712E81334600E12175 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		5081507C2E84011F00E12175 /* _types.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = _types.swift; sourceTree = "<group>"; };
 		508150892E895B5A00E12175 /* ControlPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
@@ -296,6 +300,7 @@
 				50CEA09C2F4B711B001006CF /* TabCustom */,
 				50CE9FC02F471669001006CF /* TextFieldCustom */,
 				506421D72F644E830020F6C8 /* ToggleCustom */,
+				5076859530C82B680018AF93 /* WindowButton */,
 			);
 			path = components;
 			sourceTree = "<group>";
@@ -388,6 +393,15 @@
 				5076858930C6CBF90018AF93 /* Assets.xcassets */,
 			);
 			path = About;
+			sourceTree = "<group>";
+		};
+		5076859530C82B680018AF93 /* WindowButton */ = {
+			isa = PBXGroup;
+			children = (
+				5076859630C82B790018AF93 /* WindowButton.swift */,
+				5076859A30C963E40018AF93 /* Assets.xcassets */,
+			);
+			path = WindowButton;
 			sourceTree = "<group>";
 		};
 		508150582E81330E00E12175 = {
@@ -675,6 +689,7 @@
 				50CE9FC92F47175C001006CF /* Assets.xcassets in Resources */,
 				50D6ECA33086A8B70090411A /* defaultProfileApps.plist in Resources */,
 				50CE9FD32F47191F001006CF /* Assets.xcassets in Resources */,
+				5076859B30C963E40018AF93 /* Assets.xcassets in Resources */,
 				50CE9FC42F47169A001006CF /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -719,6 +734,7 @@
 				50CF30D02FB4A9F200A9319D /* Previewer.swift in Sources */,
 				508D6D0C2EB3597000885E95 /* TextFieldCustom.swift in Sources */,
 				50844E0F30B48C9E00CC7716 /* SKNode.swift in Sources */,
+				5076859730C82B790018AF93 /* WindowButton.swift in Sources */,
 				50CE9FC72F471728001006CF /* ButtonCustomColor.swift in Sources */,
 				50E9DA4330B890E200F79D8E /* TaskAppsAddDefault.swift in Sources */,
 				50E9DA4430B890E200F79D8E /* ProcessPanel.swift in Sources */,

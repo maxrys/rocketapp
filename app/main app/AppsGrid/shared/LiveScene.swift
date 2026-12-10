@@ -12,6 +12,8 @@ import SpriteKit
         var node: LiveSprite
     }
 
+    internal var onMisclick: () -> Void = {}
+
     private var interactionInfo: InteractionInfo?
 
     private func isPointInRectangle(_ point: CGPoint, in root: LiveRootSprite) -> Bool {
@@ -46,7 +48,10 @@ import SpriteKit
     }
 
     internal override func mouseUp(with event: NSEvent) {
-        guard let interactionInfo = self.interactionInfo else { return }
+        guard let interactionInfo = self.interactionInfo else {
+            self.onMisclick()
+            return
+        }
         if case .sprite(let root, _) = self.hoverMatch(location: event.location(in: self)) {
             let isInSelf = interactionInfo.root === root
             if (isInSelf) { /* click */

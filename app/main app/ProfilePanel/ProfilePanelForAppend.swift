@@ -85,26 +85,16 @@ struct ProfilePanelForAppend: View {
     }
 
     private func onCloneProfile() {
-        let cells = self.appState.cells
-        let profile = ProfileValue(
-            ID                   : appState.profileNewID,
-            title                : self.title,
-            cellSize             : self.appState.currentProfile.cellSize,
-            cellSpacing          : self.appState.currentProfile.cellSpacing,
-            iconOnHoverZoom      : self.appState.currentProfile.iconOnHoverZoom,
-            isShowIconTitle      : self.appState.currentProfile.isShowIconTitle,
-            isHideOnMisclick     : self.appState.currentProfile.isHideOnMisclick,
-            isStickyGrid         : self.appState.currentProfile.isStickyGrid,
-            isShowWinTitleButtons: self.appState.currentProfile.isShowWinTitleButtons,
-            background           : self.appState.currentProfile.background,
-            backgroundDark       : self.appState.currentProfile.backgroundDark,
-            winFrameViewMode     : self.appState.currentProfile.winFrameViewMode,
-            winFrameEditMode     : self.appState.currentProfile.winFrameEditMode
+        let profile = ProfileValue.clone(
+            newID: appState.profileNewID,
+            newTitle: self.title,
+            profile: self.appState.currentProfile
         )
         if (self.appState.profileInsert(profile, kind: .new)) {
             if (self.appState.profileSetCurrent(profile.ID, isUpdateCells: false, kind: .new)) {
                 self.isShowPanel = false
-                if (!cells.isEmpty) {
+                let cells = self.appState.cells
+                if !cells.isEmpty {
                     for (cellID, cellValue) in cells {
                         _ = cellValue.modelInsert(cellID, profile.ID)
                     }
@@ -114,20 +104,9 @@ struct ProfilePanelForAppend: View {
     }
 
     private func onAddProfile() {
-        let profile = ProfileValue(
-            ID                   : appState.profileNewID,
-            title                : self.title,
-            cellSize             : ThisApp.CELL_SIZE_DEFAULT,
-            cellSpacing          : ThisApp.CELL_SPACING_DEFAULT,
-            iconOnHoverZoom      : ThisApp.HOVER_ZOOM_DEFAULT,
-            isShowIconTitle      : ThisApp.IS_SHOW_ICON_TITLE_DEFAULT,
-            isHideOnMisclick     : ThisApp.IS_HIDE_ON_MISCLICK_DEFAULT,
-            isStickyGrid         : ThisApp.IS_STICKY_GRID_DEFAULT,
-            isShowWinTitleButtons: ThisApp.IS_SHOW_WINDOW_TITLE_BUTTONS_DEFAULT,
-            background           : ThisApp.WINDOW_BACKGROUND_DEFAULT,
-            backgroundDark       : ThisApp.WINDOW_BACKGROUND_DARK_DEFAULT,
-            winFrameViewMode     : NSWindow.centerWindowFrame(ThisApp.WINDOW_MAIN_ID, frame: ThisApp.WINDOW_FRAME_VIEW_MODE_DEFAULT),
-            winFrameEditMode     : NSWindow.centerWindowFrame(ThisApp.WINDOW_MAIN_ID, frame: ThisApp.WINDOW_FRAME_EDIT_MODE_DEFAULT)
+        let profile = ProfileValue.generateNewProfile(
+            ID: appState.profileNewID,
+            title: self.title
         )
         if (self.appState.profileInsert(profile, kind: .new)) {
             if (self.withApps) {

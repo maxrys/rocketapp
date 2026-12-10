@@ -11,9 +11,7 @@ import SwiftData
 
     enum FoundProfileKind: String {
         case userDefault = "UserDefault"
-        case embedded    = "Embedded"
         case first       = "First"
-        case newEmbedded = "New Embedded"
         case new         = "New"
         case existing    = "Existing"
     }
@@ -31,11 +29,9 @@ import SwiftData
     }
 
     @ObservationIgnored var profileNewID: ProfileID {
-        self.profiles.isEmpty ?
-            ThisApp.EMBEDDED_PROFILE_ID + 1 :
-            self.profiles.reduce(into: ProfileID()) { (result, item) in
-                result = max(result, item.value.ID)
-            } + 1
+        self.profiles.reduce(into: ProfileID(0)) { (result, item) in
+            result = max(result, item.value.ID)
+        } + 1
     }
 
     @ObservationIgnored var profilesList: [ProfileID: ProfileTitle] {
@@ -61,26 +57,27 @@ import SwiftData
                 }
             }
         }
-        /* load embedded profile */
-        if let profile = self.profiles[ThisApp.EMBEDDED_PROFILE_ID] {
-            if (self.profileSetCurrent(profile.ID, kind: .embedded)) {
-                return
-            }
-        }
         /* load first profile */
         if let profile = self.profiles.sorted(order: .valueAscending).first?.value {
             if (self.profileSetCurrent(profile.ID, kind: .first)) {
                 return
             }
         }
-        /* seed and load embedded profile */
-        if (self.profileInsert(ProfileValue.embeddedProfile, kind: .newEmbedded)) {
-            if (self.profileSetCurrent(ProfileValue.embeddedProfile.ID, kind: .newEmbedded)) {
+        /* seed and load new profile */
+        let newProfile = ProfileValue.generateNewProfile(ID: 1)
+        if (self.profileInsert(newProfile, kind: .new)) {
+            if (self.profileSetCurrent(newProfile.ID, kind: .new)) {
                 return
             }
         }
         /* else */
-        fatalError("Unable to set profile!")
+        let alert = NSAlert()
+        alert.messageText = "The application will be force closed."
+        alert.informativeText = "Unable to set profile!"
+        alert.alertStyle = .critical
+        alert.addButton(withTitle: "ОК")
+        alert.runModal()
+        NSApp.terminate(nil)
     }
 
     func profileSetCurrent(
@@ -108,6 +105,10 @@ import SwiftData
         TaskAppsLoad.run(
             profileID: self.currentProfile.ID
         )
+    }
+
+    func profilesCount() -> Int {
+        self.profiles.count
     }
 
     func profileSelect(_ ID: ProfileID) -> ProfileValue? {

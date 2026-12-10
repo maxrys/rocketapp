@@ -49,19 +49,7 @@ struct ProfilePanel: View {
                     sortedBy: .valueAscending,
                     isPlainListStyle: true,
                     flexibility: .size(250)
-                ).overlay(alignment: .trailing) {
-                    if (self.appState.currentProfile.ID == ThisApp.EMBEDDED_PROFILE_ID) {
-                        Image(systemName: "lock.fill")
-                            .font(.system(size: 10))
-                            .background(
-                                Circle()
-                                    .fill  (self.colorScheme == .dark ? .black : .white)
-                                    .stroke(self.colorScheme == .dark ? .white : .black)
-                                    .frame(width: 18, height: 18)
-                            )
-                            .offset(x: -7)
-                    }
-                }
+                )
 
                 /* MARK: Button: Show Panel for change Profile */
 

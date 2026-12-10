@@ -29,6 +29,7 @@ final class GridInfo {
     public let onClickAppDelete    : (CellAddressValue) -> Void
     public let onAppDrop           : (CellAddressValue, CellAddressValue) -> Void
     public let onAppDropFromOutside: (CellAddressValue, AppValue) -> Void
+    public let onMisclick          : () -> Void
 
     init(
         cellSize            : UInt          = ThisApp.CELL_SIZE_DEFAULT,
@@ -41,6 +42,7 @@ final class GridInfo {
         onClickAppDelete    : @escaping (CellAddressValue) -> Void,
         onAppDrop           : @escaping (CellAddressValue, CellAddressValue) -> Void,
         onAppDropFromOutside: @escaping (CellAddressValue, AppValue) -> Void,
+        onMisclick          : @escaping () -> Void
     ) {
         self.cellSize             = cellSize
         self.cellSpacing          = cellSpacing
@@ -52,6 +54,7 @@ final class GridInfo {
         self.onClickAppDelete     = onClickAppDelete
         self.onAppDrop            = onAppDrop
         self.onAppDropFromOutside = onAppDropFromOutside
+        self.onMisclick           = onMisclick
     }
 
     internal func addressToPoint(_ address: CellAddressValue) -> CGPoint {

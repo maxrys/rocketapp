@@ -15,6 +15,7 @@ import SpriteKit
     init(info: GridInfo) {
         self.info = info
         super.init(size: info.sceneSize)
+        self.onMisclick = self.info.onMisclick
         self.anchorPoint = .zero
         self.scaleMode = .resizeFill
         self.backgroundColor = .clear

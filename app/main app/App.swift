@@ -7,10 +7,11 @@ import os
 import SwiftUI
 import SwiftData
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if let window = NSWindow.get(ThisApp.WINDOW_MAIN_ID) {
+            window.delegate = self
             window.show()
         }
         return true
@@ -18,6 +19,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
+    }
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        if (sender.ID == ThisApp.WINDOW_MAIN_ID) {
+            NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.hide()
+            return false
+        } else {
+            return true
+        }
     }
 
 }
@@ -43,7 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     static let WINDOW_FRAME_VIEW_MODE_WHEN_NO_APPS_MIN = CGRect(x: 0, y: 0, width: 300, height: 300)
     static let WINDOW_FRAME_VIEW_MODE_MIN              = CGRect(x: 0, y: 0, width: 100, height: 100)
-    static let WINDOW_FRAME_EDIT_MODE_MIN              = CGRect(x: 0, y: 0, width: 600, height: 300)
+    static let WINDOW_FRAME_EDIT_MODE_MIN              = CGRect(x: 0, y: 0, width: 550, height: 300)
 
     static let WINDOW_FRAME_VIEW_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 300, height: 300)
     static let WINDOW_FRAME_EDIT_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 600, height: 300)
@@ -54,8 +64,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let MESSAGE_NO_APPLICATIONS = NSLocalizedString("No Applications!", comment: "")
     static let MESSAGE_OPEN_SETTINGS = NSLocalizedString("open settings", comment: "")
     static let MESSAGE_SELECT_THIS_APPLICATION = NSLocalizedString("Select this application", comment: "")
-
-    static let EMBEDDED_PROFILE_ID: ProfileID = 0
 
     static let TITLE_DEFAULT: ProfileTitle = "My Profile"
     static let IS_SHOW_ICON_TITLE_DEFAULT = true
@@ -106,7 +114,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             onClickAppInsert    : self.onClickAppInsert,
             onClickAppDelete    : self.onClickAppDelete,
             onAppDrop           : self.onAppDrop,
-            onAppDropFromOutside: self.onAppDropFromOutside
+            onAppDropFromOutside: self.onAppDropFromOutside,
+            onMisclick          : self.onMisclick
         )
     }
 
@@ -114,12 +123,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Window(Self.WINDOW_MAIN_TITLE_LOCALIZED, id: Self.WINDOW_MAIN_ID) {
             MainScene(gridInfo: self.gridInfo)
                 .ignoresSafeArea(.all)
-                .gesture(WindowDragGesture())
                 .onAppear {
                     if let window = NSWindow.get(Self.WINDOW_MAIN_ID) {
                         window.backgroundColor = .clear
                         window.alphaValue = 1.0
-                        window.hideTitleButtons(self.appState.currentProfile.isShowWinTitleButtons)
+                        window.hideTitleButtons(false)
                         self.updateWindowFrame(self.isEditMode.value)
                     }
                 }
@@ -144,11 +152,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self.updateWindowFrame(self.isEditMode.value)
             }
         })
-        .onChange(of: self.appState.currentProfile.isShowWinTitleButtons) { _, value in
-            if let window = NSWindow.get(Self.WINDOW_MAIN_ID) {
-                window.hideTitleButtons(value)
-            }
-        }
         .onChange(of: self.isEditMode.value) { _, isEditMode in
             Task { @MainActor in
                 self.updateWindowFrame(isEditMode)
@@ -204,6 +207,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func onAppDropFromOutside(to: CellAddressValue, appValue: AppValue) {
         self.appState.appValueInsert(to.toCellID(), appValue, to: to.tokeyPath())
+    }
+
+    private func onMisclick() {
+        if (!self.isEditMode.value) {
+            if (self.appState.currentProfile.isHideOnMisclick) {
+                NSWindow.hideWithAnimation(
+                    ThisApp.WINDOW_MAIN_ID
+                )
+            }
+        }
     }
 
 }

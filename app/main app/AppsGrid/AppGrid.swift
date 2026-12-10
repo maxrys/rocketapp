@@ -58,7 +58,7 @@ struct AppGrid: View, BackgroundColorProtocol {
     }
 
     public var body: some View {
-        ScrollView([.horizontal, .vertical], showsIndicators: true) {
+        ScrollView([.horizontal, .vertical], showsIndicators: self.isEditMode.value) {
             ZStack {
                 self.vmGrid
                     .focusable()
@@ -71,6 +71,9 @@ struct AppGrid: View, BackgroundColorProtocol {
                     .zIndex(self.isEditMode.value ? 1 : 0)
                     .opacity(self.isEditMode.value ? 1.0 : 0.0)
             }
+        }
+        .onTapGesture {
+            self.gridInfo.onMisclick()
         }
      // .scrollBounceBehavior(.basedOnSize, axes: [.horizontal, .vertical])
         .onScrollPhaseChange { oldPhase, newPhase in

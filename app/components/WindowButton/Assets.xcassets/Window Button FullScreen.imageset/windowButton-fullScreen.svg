@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 96" xmlns:bx="https://boxy-svg.com">
+  <defs>
+    <bx:guide x="24" y="0" angle="0"/>
+    <bx:guide x="0" y="24" angle="90"/>
+  </defs>
+  <ellipse style="stroke-width: 2; fill: rgb(38, 198, 63); stroke: rgb(29, 171, 37);" cx="24" cy="24" rx="23" ry="23"/>
+  <ellipse style="stroke-width: 2; fill: rgb(38, 198, 63); stroke: rgb(29, 171, 37);" cx="24" cy="72" rx="23" ry="23"/>
+  <path d="M 18 84 L 36 66 L 36 84 L 18 84 Z M 12 60 L 30 60 L 12 78 L 12 60 Z" style="stroke-width: 1; fill: rgb(1, 96, 2);"/>
+</svg>

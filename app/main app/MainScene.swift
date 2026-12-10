@@ -29,21 +29,16 @@ struct MainScene: View, BackgroundColorProtocol {
             if (self.isEditMode.value) {
                 ControlPanel()
                     .zIndex(1)
+                    .gesture(WindowDragGesture())
             }
-            if (self.appState.cellsIsEmpty && self.isEditMode.value == false) {
+
+            if (self.appState.cellsIsEmpty && !self.isEditMode.value) {
                 self.NoOneAppView()
             } else {
                 AppGrid(
                     gridInfo: self.gridInfo,
                     mainViewSize: self.$mainViewSize
-                )
-                .onTapGesture {
-                    if (self.isEditMode.value == false) {
-                        if (self.appState.currentProfile.isHideOnMisclick) {
-                            NSWindow.hideWithAnimation(ThisApp.WINDOW_MAIN_ID)
-                        }
-                    }
-                }
+                ).padding(.top, self.isEditMode.value ? 0 : 20)
             }
 
         }
@@ -71,11 +66,12 @@ struct MainScene: View, BackgroundColorProtocol {
         .background {
             self.backgroundCurrent().color
         }
-        .overlay(alignment: .topTrailing) {
-            if (self.isEditMode.value == false) {
-                self.ButtonOpenSettingsView()
-                    .padding(15)
-                    .opacity(self.isHovering ? 1 : 0)
+        .overlay(alignment: .topLeading) {
+            if (!self.isEditMode.value) {
+                if (!self.processState.inProgress) {
+                    self.WindowTitleView()
+                        .opacity(self.isHovering ? 1 : 0)
+                }
             }
         }
         .overlay {
@@ -86,6 +82,42 @@ struct MainScene: View, BackgroundColorProtocol {
         .onHover { isHovering in
             self.isHovering = isHovering
         }
+    }
+
+    @ViewBuilder private func WindowTitleView() -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            if (self.appState.currentProfile.isShowWinTitleButtons) {
+                VStack(spacing: 5) {
+                    WindowButton(kind: .close      , onClick: { NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.hide() } )
+                    WindowButton(kind: .miniaturize, onClick: { NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.miniaturize() } )
+                    WindowButton(kind: .zoom       , onClick: { NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.zoom() } )
+                }
+            }
+            self.WindowTitle_Title()
+            self.WindowTitle_ButtonOpenSettingsView()
+        }.padding(7)
+    }
+
+    @ViewBuilder private func WindowTitle_Title() -> some View {
+        Capsule()
+            .fill(
+                ImagePaint(
+                    image: Image("Window Title Background"),
+                    scale: 0.5
+                )
+            )
+            .foregroundStyle(self.backgroundCurrentAccent(minOpacity: 0.2, maxOpacity: 0.5).color)
+            .frame(height: 15)
+            .gesture(WindowDragGesture())
+    }
+
+    @ViewBuilder private func WindowTitle_ButtonOpenSettingsView() -> some View {
+        ButtonRound(
+            label     : { Image(systemName: "gearshape.circle") },
+            foreground: { self.backgroundCurrentAccent(minOpacity: 0.5).color },
+            background: { Color.clear },
+            size      : 15
+        ) { self.isEditMode.value = true }
     }
 
     @ViewBuilder fileprivate func NoOneAppView() -> some View {
@@ -111,14 +143,6 @@ struct MainScene: View, BackgroundColorProtocol {
         }.padding(20)
     }
 
-    @ViewBuilder private func ButtonOpenSettingsView() -> some View {
-        ButtonRound(
-            label     : { Image(systemName: "gearshape.circle") },
-            foreground: { self.backgroundCurrentAccent(minOpacity: 0.5).color },
-            background: { Color.clear },
-        ) { self.isEditMode.value = true }
-    }
-
 }
 
 
@@ -133,7 +157,8 @@ struct MainScene: View, BackgroundColorProtocol {
         onClickAppInsert    : {   _ in },
         onClickAppDelete    : {   _ in },
         onAppDrop           : { _,_ in },
-        onAppDropFromOutside: { _,_ in }
+        onAppDropFromOutside: { _,_ in },
+        onMisclick          : {}
     )
     Previewer {
         MainScene(gridInfo: gridInfo)

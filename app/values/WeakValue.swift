@@ -11,4 +11,7 @@ final class WeakValue<T> where T: AnyObject {
         self.value = value
     }
 
+    deinit {
+    }
+
 }

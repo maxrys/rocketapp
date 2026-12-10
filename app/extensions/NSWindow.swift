@@ -40,8 +40,12 @@ extension NSWindow {
         }
     }
 
-    func show() { self.makeKeyAndOrderFront(nil) }
-    func hide() { self.orderOut(nil) }
+    func show()        { self.makeKeyAndOrderFront(nil) }
+    func hide()        { self.orderOut(nil) }
+    func close()       { self.performClose(nil) }
+    func miniaturize() { self.performMiniaturize(nil) }
+    func zoom()        { self.performZoom(nil) }
+    func fullScreen()  { self.toggleFullScreen(nil) }
 
     func hideTitleButtons(_ isVisible: Bool = true) {
         self.standardWindowButton(.closeButton      )?.isHidden = !isVisible
@@ -81,8 +85,8 @@ extension NSWindow {
             if let window = Self.get(ID) {
                 if let screenFrame = window.screen?.visibleFrame {
                     result.origin = CGPoint(
-                        x: screenFrame.origin.x + (screenFrame.width  - result.width ) / 2,
-                        y: screenFrame.origin.y + (screenFrame.height - result.height) / 2
+                        x: screenFrame.midX - result.width  / 2,
+                        y: screenFrame.midY - result.height / 2
                     )
                 }
             }
