@@ -91,7 +91,7 @@ struct ProfilePanelForAppend: View {
             profile: self.appState.currentProfile
         )
         if (self.appState.profileInsert(profile, kind: .new)) {
-            if (self.appState.profileSetCurrent(profile.ID, isUpdateCells: false, kind: .new)) {
+            if (self.appState.profileSetCurrent(profile.ID, isReloadCells: false, kind: .new)) {
                 self.isShowPanel = false
                 let cells = self.appState.cells
                 if !cells.isEmpty {
@@ -110,7 +110,7 @@ struct ProfilePanelForAppend: View {
         )
         if (self.appState.profileInsert(profile, kind: .new)) {
             if (self.withApps) {
-                if (self.appState.profileSetCurrent(profile.ID, isUpdateCells: false, kind: .new)) {
+                if (self.appState.profileSetCurrent(profile.ID, isReloadCells: false, kind: .new)) {
                     self.isShowPanel = false
                     TaskAppsAddDefault.run()
                 }

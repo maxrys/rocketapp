@@ -58,6 +58,17 @@ import SwiftData
         }
     }
 
+    @MainActor static func selectCount(profileID: ProfileID) -> Int {
+        do {
+            let modelContext = ModelContainer.shared.mainContext
+            let fetchRequest = FetchDescriptor<SELF>(predicate: self.predicate(profileID: profileID))
+            return try modelContext.fetchCount(fetchRequest)
+        } catch {
+            Logger.customLog("Count \(SELF.modelTitle) error: \(error.localizedDescription)")
+            return 0
+        }
+    }
+
     @MainActor static func select(ID: CellAddressValue.Raw, profileID: ProfileID) -> SELF? {
         do {
             let modelContext = ModelContainer.shared.mainContext

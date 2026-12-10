@@ -45,28 +45,30 @@ import SwiftData
 
     private init() {
         self.profiles = ProfileValue.modelSelectAll()
-        self.profileFindAndActivate()
+        self.profileFindAndActivate(
+            isOnInit: true
+        )
     }
 
-    private func profileFindAndActivate() {
+    private func profileFindAndActivate(isOnInit: Bool = false) {
         /* load the last used profile */
         if let ID = UserDefaults.standard.object(forKey: "profileID") as? ProfileID {
             if let profile = self.profiles[ID] {
-                if (self.profileSetCurrent(profile.ID, isRegisterToDefaults: false, kind: .userDefault)) {
+                if (self.profileSetCurrent(profile.ID, isOnInit: isOnInit, isRegisterToDefaults: false, kind: .userDefault)) {
                     return
                 }
             }
         }
         /* load first profile */
         if let profile = self.profiles.sorted(order: .valueAscending).first?.value {
-            if (self.profileSetCurrent(profile.ID, kind: .first)) {
+            if (self.profileSetCurrent(profile.ID, isOnInit: isOnInit, kind: .first)) {
                 return
             }
         }
         /* seed and load new profile */
         let newProfile = ProfileValue.generateNewProfile(ID: 1)
         if (self.profileInsert(newProfile, kind: .new)) {
-            if (self.profileSetCurrent(newProfile.ID, kind: .new)) {
+            if (self.profileSetCurrent(newProfile.ID, isOnInit: isOnInit, kind: .new)) {
                 return
             }
         }
@@ -82,8 +84,9 @@ import SwiftData
 
     func profileSetCurrent(
         _ ID: ProfileID,
+        isOnInit: Bool = false,
         isRegisterToDefaults: Bool = true,
-        isUpdateCells: Bool = true,
+        isReloadCells: Bool = true,
         kind: FoundProfileKind
     ) -> Bool {
         if let profile = self.profiles[ID] {
@@ -93,12 +96,16 @@ import SwiftData
                 UserDefaults.standard.set(ID, forKey: "profileID")
                 Logger.customLog("Profile (ID: \(ID) | kind: \(kind)) has been added to UserDefaults.")
             }
-            if (isUpdateCells) {
+            let isEmptyOnInit = isOnInit && CellValue.modelSelectCount(
+                profileID: profile.ID
+            ) == 0
+            if (isReloadCells && !isEmptyOnInit) {
                 self.cellsReload()
             }
             return true
+        } else {
+            return false
         }
-        return false
     }
 
     func cellsReload() {

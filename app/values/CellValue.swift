@@ -49,6 +49,10 @@ enum CellValue: Equatable {
         ], profileID: profileID)
     }
 
+    static func modelSelectCount(profileID: ProfileID) -> Int {
+        ModelCell.selectCount(profileID: profileID)
+    }
+
     static func modelSelect(profileID: ProfileID) -> CellsDataSource {
         var result = CellsDataSource()
         for (address, cellValue) in ModelCell.selectAll(profileID: profileID) {
