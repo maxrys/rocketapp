@@ -33,7 +33,9 @@ struct MainScene: View, BackgroundColorProtocol {
             }
 
             if (self.appState.cellsIsEmpty && !self.isEditMode.value) {
-                self.NoOneAppView()
+                if (!self.processState.inProgress) {
+                    self.NoOneAppView()
+                }
             } else {
                 AppGrid(
                     gridInfo: self.gridInfo,
