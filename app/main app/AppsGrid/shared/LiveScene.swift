@@ -73,9 +73,14 @@ import SpriteKit
     }
 
     internal override func mouseMoved(with event: NSEvent) {
-        self.hoverUpdate(
-            at: event.location(in: self)
-        )
+        guard let view = self.view else { return }
+        let pointInView = view.convert(event.locationInWindow, from: nil)
+        guard view.visibleRect.contains(pointInView) else {
+            self.hoverPoolOperation(nil)
+            return
+        }
+        let pointInScene = self.convertPoint(fromView: pointInView)
+        self.hoverUpdate(at: pointInScene)
     }
 
     internal override func mouseDragged(with event: NSEvent) {

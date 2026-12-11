@@ -28,7 +28,7 @@ struct MainScene: View, BackgroundColorProtocol {
 
             if (self.isEditMode.value) {
                 ControlPanel()
-                    .zIndex(1)
+                    .zIndex(100)
                     .gesture(WindowDragGesture())
             }
 
