@@ -64,12 +64,12 @@ struct AppGrid: View, BackgroundColorProtocol {
                 self.vmGrid
                     .focusable()
                     .focused(self.$focusedScene, equals: .vmGrid)
-                    .zIndex(self.isEditMode.value ? 0 : 1)
+                    .zIndex (self.isEditMode.value ? 0.0 : 1.0)
                     .opacity(self.isEditMode.value ? 0.0 : 1.0)
                 self.emGrid
                     .focusable()
                     .focused(self.$focusedScene, equals: .emGrid)
-                    .zIndex(self.isEditMode.value ? 1 : 0)
+                    .zIndex (self.isEditMode.value ? 1.0 : 0.0)
                     .opacity(self.isEditMode.value ? 1.0 : 0.0)
             }
         }
