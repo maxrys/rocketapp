@@ -148,14 +148,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         .environment(\.isEditMode          , self.isEditMode)
         .environment(\.layoutDirection, .leftToRight)
         .onChange(of: self.appState.currentProfile, { _, value in
-            Task { @MainActor in
-                self.updateWindowFrame(self.isEditMode.value)
-            }
+            self.updateWindowFrame(self.isEditMode.value)
         })
         .onChange(of: self.isEditMode.value) { _, isEditMode in
-            Task { @MainActor in
-                self.updateWindowFrame(isEditMode)
-            }
+            self.updateWindowFrame(isEditMode)
         }
         .commands {
             CommandGroup(after: .singleWindowList) {

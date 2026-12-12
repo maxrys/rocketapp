@@ -18,10 +18,14 @@ final class GridInfo {
     public var background: ColorHSBValue
 
     public var sceneSize: CGSize {
-        CGSize(
-            width : CGFloat(self.gridPadding * 2) + (CGFloat(self.cols) * CGFloat(self.cellSize)) + (CGFloat(self.cols - 1) * CGFloat(self.cellSpacing)),
-            height: CGFloat(self.gridPadding * 2) + (CGFloat(self.rows) * CGFloat(self.cellSize)) + (CGFloat(self.rows - 1) * CGFloat(self.cellSpacing))
-        )
+        let padding  = CGFloat(self.gridPadding) * 2
+        let cellSize = CGFloat(self.cellSize)
+        let spacing  = CGFloat(self.cellSpacing)
+        let cols     = CGFloat(self.cols)
+        let rows     = CGFloat(self.rows)
+        let width    = padding + (cols * cellSize) + (max(0, cols - 1) * spacing)
+        let height   = padding + (rows * cellSize) + (max(0, rows - 1) * spacing)
+        return CGSize(width: width, height: height)
     }
 
     public let onClickApp          : (CellAddressValue) -> Void
