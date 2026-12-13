@@ -277,36 +277,6 @@
       <stop offset="0" style="stop-opacity: 0.64;"/>
       <stop offset="1" style="stop-opacity: 0;"/>
     </linearGradient>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="699" y1="599" x2="699" y2="668" id="gradient-0" gradientTransform="matrix(1, 0, 0, 1, -10.419661, 48.826103)">
-      <stop offset="0" style="stop-opacity: 0.8; stop-color: rgb(45, 44, 71);"/>
-      <stop offset="1" style="stop-color: rgb(45, 44, 71);"/>
-    </linearGradient>
-    <filter id="drop-shadow-filter-2" bx:preset="drop-shadow 1 0 6 10 0.3 #ffffff4d" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
-      <feOffset dx="0" dy="6"/>
-      <feComponentTransfer result="offsetblur">
-        <feFuncA id="spread-ctrl-2" type="linear" slope="0.6"/>
-      </feComponentTransfer>
-      <feFlood flood-color="#ffffff4d"/>
-      <feComposite in2="offsetblur" operator="in"/>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="drop-shadow-filter-3" bx:preset="drop-shadow 1 0 0 4 1 #ffffff4d" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
-      <feOffset dx="0" dy="0"/>
-      <feComponentTransfer result="offsetblur">
-        <feFuncA id="feFuncA-5" type="linear" slope="2"/>
-      </feComponentTransfer>
-      <feFlood flood-color="#ffffff4d"/>
-      <feComposite in2="offsetblur" operator="in"/>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     <filter id="drop-shadow-filter-0" bx:preset="drop-shadow 1 0 10 20 0.8 rgba(0,0,0,0.3)" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
       <feOffset dx="0" dy="10"/>
@@ -331,6 +301,19 @@
       <stop offset="0.563" style="stop-color: rgb(36, 98, 191);"/>
       <stop offset="1" style="stop-color: rgb(2, 11, 116);"/>
     </linearGradient>
+    <filter id="filter-4" bx:preset="drop-shadow 1 0 0 2 1 rgba(0,0,0,0.3)" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="0"/>
+      <feComponentTransfer result="offsetblur">
+        <feFuncA id="feFuncA-5" type="linear" slope="2"/>
+      </feComponentTransfer>
+      <feFlood flood-color="rgba(0,0,0,0.3)"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
   <rect width="1400" height="1300" style="stroke-width: 1; fill: url(&quot;#gradient-33&quot;);"/>
   <g>
@@ -905,40 +888,6 @@
             <line style="stroke: white; stroke-width: 4px;" x1="157" y1="662" x2="867" y2="662"/>
           </g>
         </g>
-        <g transform="matrix(1, 0, 0, 1, 11.419891, 0)">
-          <g transform="matrix(0.22439, 0, 0, 0.22439, 574.141174, 478.460419)" style="">
-            <path style="fill: white; filter: url(&quot;#filter-1&quot;);" d="M 227.5 100 H 792.5 A 127.5 127.5 0 0 1 920 227.5 V 792.5 A 127.5 127.5 0 0 1 792.5 920 H 227.5 A 127.5 127.5 0 0 1 100 792.5 V 227.5 A 127.5 127.5 0 0 1 227.5 100 Z" bx:shape="rect 100 100 820 820 0 127.5 127.5 0 127.5 127.5 0 127.5 127.5 0 127.5 127.5 2@fddafcd4"/>
-            <rect style="filter: none; fill: url(&quot;#gradient-3&quot;);" x="157" y="157" width="710" height="710" rx="90" ry="90"/>
-            <g>
-              <ellipse style="stroke: white; stroke-width: 4px; fill: none;" cx="512" cy="512" rx="353" ry="353"/>
-              <ellipse style="stroke: white; stroke-width: 4px; fill: none;" cx="512" cy="512" rx="215" ry="215"/>
-              <ellipse style="stroke: white; stroke-width: 4px; transform-box: fill-box; transform-origin: 50% 50%; fill: none;" cx="512" cy="512" rx="150" ry="150"/>
-            </g>
-            <g>
-              <line style="stroke: white; stroke-width: 4px;" x1="183.5" y1="183.5" x2="840.5" y2="840.5"/>
-              <line style="stroke: white; stroke-width: 4; transform-box: fill-box; transform-origin: 50% 50%;" x1="183.5" y1="840.498" x2="840.498" y2="183.5" transform="matrix(-1, 0, 0, -1, -0.000045, 0.000013)"/>
-            </g>
-            <g>
-              <line style="stroke: white; stroke-width: 4px;" x1="362" y1="157" x2="362" y2="867"/>
-              <line style="stroke: white; stroke-width: 4px;" x1="512" y1="157" x2="512" y2="867"/>
-              <line style="stroke: white; stroke-width: 4px;" x1="662.002" y1="157" x2="662.001" y2="867"/>
-            </g>
-            <g>
-              <line style="stroke: white; stroke-width: 4px;" x1="157" y1="362" x2="867" y2="362"/>
-              <line style="stroke: white; stroke-width: 4px;" x1="157" y1="512" x2="867" y2="512"/>
-              <line style="stroke: white; stroke-width: 4px;" x1="157" y1="662" x2="867" y2="662"/>
-            </g>
-          </g>
-          <g transform="matrix(1, 0, 0, 1, -1345.53418, 0)">
-            <ellipse style="fill: url(&quot;#gradient-4&quot;); filter: url(&quot;#filter-2&quot;);" cx="2119.97" cy="507" rx="29" ry="29"/>
-            <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke: rgb(255, 255, 255); stroke-width: 3px;" x1="2107.47" y1="507" x2="2132.47" y2="507"/>
-          </g>
-          <g>
-            <rect x="632.58" y="647.826" width="112" height="69" style="fill: url(&quot;#gradient-0&quot;); filter: url(&quot;#drop-shadow-filter-2&quot;); stroke-width: 1;" rx="34.5" ry="34.5"/>
-            <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 34px; font-weight: 600; text-anchor: middle; white-space: pre;" x="688.58" y="694.191">App</text>
-          </g>
-          <path d="M 800.06 711.617 C 801.564 711.047 802.263 709.364 801.65 707.889 L 796.061 694.73 L 804.109 695.158 C 805.406 695.243 806.019 693.853 805.107 692.905 L 785.882 673.274 C 785.026 672.404 783.736 672.896 783.715 674.115 L 783.394 701.423 C 783.38 702.742 784.869 703.312 785.739 702.3 L 790.85 696.598 L 796.289 710.07 C 796.902 711.524 798.584 712.23 800.06 711.617 Z" style="stroke: rgb(255, 255, 255); stroke-width: 1.273; filter: url(&quot;#drop-shadow-filter-3&quot;);"/>
-        </g>
         <g transform="matrix(0.22439, 0, 0, 0.22439, 825.675598, 478.460419)" style="">
           <path style="fill: white; filter: url(&quot;#filter-3&quot;);" d="M 227.5 100 H 792.5 A 127.5 127.5 0 0 1 920 227.5 V 792.5 A 127.5 127.5 0 0 1 792.5 920 H 227.5 A 127.5 127.5 0 0 1 100 792.5 V 227.5 A 127.5 127.5 0 0 1 227.5 100 Z" bx:shape="rect 100 100 820 820 0 127.5 127.5 0 127.5 127.5 0 127.5 127.5 0 127.5 127.5 2@fddafcd4"/>
           <rect style="filter: none; fill: url(&quot;#gradient-5&quot;);" x="157" y="157" width="710" height="710" rx="90" ry="90"/>
@@ -1242,6 +1191,41 @@
               <line style="stroke: white; stroke-width: 4px;" x1="157" y1="512" x2="867" y2="512"/>
               <line style="stroke: white; stroke-width: 4px;" x1="157" y1="662" x2="867" y2="662"/>
             </g>
+          </g>
+        </g>
+        <g transform="matrix(1, 0, 0, 1, 11.419891, 0)">
+          <g transform="matrix(0.22439, 0, 0, 0.22439, 574.141174, 478.460419)" style="">
+            <path style="fill: white; filter: url(&quot;#filter-1&quot;);" d="M 227.5 100 H 792.5 A 127.5 127.5 0 0 1 920 227.5 V 792.5 A 127.5 127.5 0 0 1 792.5 920 H 227.5 A 127.5 127.5 0 0 1 100 792.5 V 227.5 A 127.5 127.5 0 0 1 227.5 100 Z" bx:shape="rect 100 100 820 820 0 127.5 127.5 0 127.5 127.5 0 127.5 127.5 0 127.5 127.5 2@fddafcd4"/>
+            <rect style="filter: none; fill: url(&quot;#gradient-3&quot;);" x="157" y="157" width="710" height="710" rx="90" ry="90"/>
+            <g>
+              <ellipse style="stroke: white; stroke-width: 4px; fill: none;" cx="512" cy="512" rx="353" ry="353"/>
+              <ellipse style="stroke: white; stroke-width: 4px; fill: none;" cx="512" cy="512" rx="215" ry="215"/>
+              <ellipse style="stroke: white; stroke-width: 4px; transform-box: fill-box; transform-origin: 50% 50%; fill: none;" cx="512" cy="512" rx="150" ry="150"/>
+            </g>
+            <g>
+              <line style="stroke: white; stroke-width: 4px;" x1="183.5" y1="183.5" x2="840.5" y2="840.5"/>
+              <line style="stroke: white; stroke-width: 4; transform-box: fill-box; transform-origin: 50% 50%;" x1="183.5" y1="840.498" x2="840.498" y2="183.5" transform="matrix(-1, 0, 0, -1, -0.000045, 0.000013)"/>
+            </g>
+            <g>
+              <line style="stroke: white; stroke-width: 4px;" x1="362" y1="157" x2="362" y2="867"/>
+              <line style="stroke: white; stroke-width: 4px;" x1="512" y1="157" x2="512" y2="867"/>
+              <line style="stroke: white; stroke-width: 4px;" x1="662.002" y1="157" x2="662.001" y2="867"/>
+            </g>
+            <g>
+              <line style="stroke: white; stroke-width: 4px;" x1="157" y1="362" x2="867" y2="362"/>
+              <line style="stroke: white; stroke-width: 4px;" x1="157" y1="512" x2="867" y2="512"/>
+              <line style="stroke: white; stroke-width: 4px;" x1="157" y1="662" x2="867" y2="662"/>
+            </g>
+          </g>
+          <g transform="matrix(1, 0, 0, 1, -1345.53418, 0)">
+            <ellipse style="fill: url(&quot;#gradient-4&quot;); filter: url(&quot;#filter-2&quot;);" cx="2119.97" cy="507" rx="29" ry="29"/>
+            <line style="fill: rgb(216, 216, 216); stroke-linecap: round; stroke: rgb(255, 255, 255); stroke-width: 3px;" x1="2107.47" y1="507" x2="2132.47" y2="507"/>
+          </g>
+          <g transform="matrix(2.065369, 0, 0, 2.065369, -765.754883, -724.135986)" style="opacity: 0;">
+            <path style="stroke-linecap: round; stroke-linejoin: round; stroke: rgb(255, 255, 255); stroke-width: 1.5; filter: url(&quot;#filter-4&quot;);" d="M 730.106 695.905 L 729.922 698.195 L 736.829 698.195 C 736.829 697.018 737.724 695.407 738.875 695.407 C 740.026 695.407 741.081 696.953 741.081 698.195 L 743.881 698.195 L 743.844 694.45 L 747.09 688.872 C 747.452 686.723 748.281 682.032 748.206 680.48 C 748.419 677.277 743.407 677.124 743.965 680.259 L 743.174 680.2 L 742.841 676.717 C 742.549 674.733 738.662 675.126 738.757 677.028 L 738.679 680.729 L 737.293 680.742 L 736.968 676.418 C 737.068 674.513 732.773 674.52 732.97 676.532 C 732.966 676.515 732.859 678.055 733.037 680.396 C 733.002 680.541 732.34 680.782 731.597 680.134 C 731.541 677.978 731.35 678.394 730.654 676.388 C 730.48 674.511 726.268 674.923 726.931 677.405 C 727.501 680.011 728.315 682.345 728.982 684.228 C 728.2 685.16 727.851 685.022 727.488 685.049 L 724.537 681.433 C 722.2 678.858 718.96 681.17 720.556 684.269 C 722.083 685.407 723.858 688.417 725.865 691.198 C 727.949 694.087 730.242 696.261 730.106 695.905 Z"/>
+            <line style="stroke: rgb(255, 255, 255); stroke-width: 1.5px;" x1="733.739" y1="684.939" x2="733.737" y2="692.419"/>
+            <line style="stroke: rgb(255, 255, 255); stroke-width: 1.5px;" x1="737.676" y1="684.942" x2="737.676" y2="692.424"/>
+            <line style="stroke: rgb(255, 255, 255); stroke-width: 1.5px;" x1="741.619" y1="684.94" x2="741.619" y2="692.424"/>
           </g>
         </g>
       </g>

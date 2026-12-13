@@ -15,10 +15,10 @@
       </feMerge>
     </filter>
     <mask id="mask-6">
-      <rect width="1000" height="1300" style="fill: white"/>
-      <path d="M 70 106.5 L 466.5 106.5 C 483.25 106.5 492.092 83.5 500 83.5 C 507.944 83.5 516.75 106.5 533.5 106.5 L 930 106.5 C 941.046 106.5 950 115.454 950 126.5 L 950 1173.5 C 950 1184.55 941.046 1193.5 930 1193.5 L 70 1193.5 C 58.954 1193.5 50 1184.55 50 1173.5 L 50 126.5 C 50 115.454 58.954 106.5 70 106.5 Z" style="fill: black"/>
+      <rect width="1000" height="1241.44" style="fill: white" y="3.761"/>
+      <path d="M 70 105.464 L 466.5 105.464 C 483.25 105.464 492.092 83.5 500 83.5 C 507.944 83.5 516.75 105.464 533.5 105.464 L 930 105.464 C 941.046 105.464 950 114.015 950 124.563 L 950 1124.4 C 950 1134.95 941.046 1143.5 930 1143.5 L 70 1143.5 C 58.954 1143.5 50 1134.95 50 1124.4 L 50 124.563 C 50 114.015 58.954 105.464 70 105.464 Z" style="fill: black"/>
     </mask>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="500" y1="106.5" x2="500" y2="1193.5" id="gradient-37" gradientTransform="matrix(0.804671, -0.593722, 0.655147, 0.887919, -321.848407, 420.527674)">
+    <linearGradient gradientUnits="userSpaceOnUse" x1="500" y1="106.5" x2="500" y2="1193.5" id="gradient-37" gradientTransform="matrix(0.804671, -0.566412, 0.655147, 0.847076, -321.848419, 406.083011)">
       <stop offset="0" style="stop-color: rgb(30, 45, 73); stop-opacity: 0.97;"/>
       <stop offset="0.575" style="stop-color: rgb(44, 45, 62);"/>
       <stop offset="1" style="stop-color: rgb(41, 40, 42);"/>
@@ -60,54 +60,41 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="filter-40" bx:preset="drop-shadow 1 0 0 3 0.78 rgba(0,0,0,0.3)" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
-      <feOffset dx="0" dy="0"/>
-      <feComponentTransfer result="offsetblur">
-        <feFuncA id="feFuncA-39" type="linear" slope="1.56"/>
-      </feComponentTransfer>
-      <feFlood flood-color="rgba(0,0,0,0.3)"/>
-      <feComposite in2="offsetblur" operator="in"/>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="filter-41" bx:preset="drop-shadow 1 0 0 3 0.78 rgba(0,0,0,0.3)" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
-      <feOffset dx="0" dy="0"/>
-      <feComponentTransfer result="offsetblur">
-        <feFuncA id="feFuncA-40" type="linear" slope="1.56"/>
-      </feComponentTransfer>
-      <feFlood flood-color="rgba(0,0,0,0.3)"/>
-      <feComposite in2="offsetblur" operator="in"/>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     <mask id="mask-8">
-      <path d="M 740 1034 L 760 1034 L 760 1054 L 740 1054 L 740 1034 Z M 760 1014 L 780 1014 L 780 1034 L 760 1034 L 760 1014 Z M 780 1034 L 800 1034 L 800 1054 L 780 1054 L 780 1034 Z M 800 1014 L 820 1014 L 820 1034 L 800 1034 L 800 1014 Z" style="fill: rgb(255, 255, 255); stroke-width: 1;"/>
+      <path d="M 735.5 962.734 L 755.5 962.734 L 755.5 982.734 L 735.5 982.734 L 735.5 962.734 Z M 755.5 942.734 L 775.5 942.734 L 775.5 962.734 L 755.5 962.734 L 755.5 942.734 Z M 775.5 962.734 L 795.5 962.734 L 795.5 982.734 L 775.5 982.734 L 775.5 962.734 Z M 795.5 942.734 L 815.5 942.734 L 815.5 962.734 L 795.5 962.734 L 795.5 942.734 Z" style="fill: rgb(255, 255, 255); stroke-width: 1;"/>
     </mask>
     <mask id="mask-9">
-      <path d="M 740 1115 L 760 1115 L 760 1135 L 740 1135 L 740 1115 Z M 760 1095 L 780 1095 L 780 1115 L 760 1115 L 760 1095 Z M 780 1115 L 800 1115 L 800 1135 L 780 1135 L 780 1115 Z M 800 1095 L 820 1095 L 820 1115 L 800 1115 L 800 1095 Z" style="fill: rgb(255, 255, 255); stroke-width: 1;"/>
+      <path d="M 735.5 1043.73 L 755.5 1043.73 L 755.5 1063.73 L 735.5 1063.73 L 735.5 1043.73 Z M 755.5 1023.73 L 775.5 1023.73 L 775.5 1043.73 L 755.5 1043.73 L 755.5 1023.73 Z M 775.5 1043.73 L 795.5 1043.73 L 795.5 1063.73 L 775.5 1063.73 L 775.5 1043.73 Z M 795.5 1023.73 L 815.5 1023.73 L 815.5 1043.73 L 795.5 1043.73 L 795.5 1023.73 Z" style="fill: rgb(255, 255, 255); stroke-width: 1;"/>
     </mask>
-    <linearGradient gradientUnits="userSpaceOnUse" x1="2315.931" y1="-13.546" x2="2315.931" y2="1586.454" id="gradient-33" gradientTransform="matrix(1.143142, 0, 0, 1.143142, -1671.484375, -251.696259)">
+    <linearGradient gradientUnits="userSpaceOnUse" x1="2315.931" y1="-13.546" x2="2315.931" y2="1586.454" id="gradient-33" gradientTransform="matrix(1.143142, 0, 0, 1.143142, -1671.484253, -251.695854)">
       <stop offset="0" style="stop-color: rgb(19, 8, 153);"/>
       <stop offset="0.227" style="stop-color: rgb(101, 76, 212);"/>
       <stop offset="0.419" style="stop-color: rgb(64, 88, 200);"/>
       <stop offset="0.563" style="stop-color: rgb(36, 98, 191);"/>
       <stop offset="1" style="stop-color: rgb(2, 11, 116);"/>
     </linearGradient>
+    <filter id="filter-1" bx:preset="drop-shadow 1 0 0 3 0.78 rgba(0,0,0,0.3)" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="0"/>
+      <feComponentTransfer result="offsetblur">
+        <feFuncA id="feFuncA-1" type="linear" slope="1.56"/>
+      </feComponentTransfer>
+      <feFlood flood-color="rgba(0,0,0,0.3)"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
   <rect width="1000" height="1300" style="stroke-width: 1; fill: url(&quot;#gradient-33&quot;);"/>
   <g>
     <g>
-      <path d="M 70 106.5 L 466.5 106.5 C 483.25 106.5 492.092 83.5 500 83.5 C 507.944 83.5 516.75 106.5 533.5 106.5 L 930 106.5 C 941.046 106.5 950 115.454 950 126.5 L 950 1173.5 C 950 1184.55 941.046 1193.5 930 1193.5 L 70 1193.5 C 58.954 1193.5 50 1184.55 50 1173.5 L 50 126.5 C 50 115.454 58.954 106.5 70 106.5 Z" style="stroke-width: 1; fill: rgb(74, 120, 80); filter: url(&quot;#filter-38&quot;); mask: url(&quot;#mask-6&quot;);"/>
-      <rect x="50" y="106.5" width="900" height="1087" style="filter: none; stroke-width: 1; fill: url(&quot;#gradient-37&quot;); stroke: rgba(240, 250, 255, 0.28);" rx="20" ry="20"/>
+      <path d="M 70 105.464 L 466.5 105.464 C 483.25 105.464 492.092 83.5 500 83.5 C 507.944 83.5 516.75 105.464 533.5 105.464 L 930 105.464 C 941.046 105.464 950 114.015 950 124.563 L 950 1124.4 C 950 1134.95 941.046 1143.5 930 1143.5 L 70 1143.5 C 58.954 1143.5 50 1134.95 50 1124.4 L 50 124.563 C 50 114.015 58.954 105.464 70 105.464 Z" style="stroke-width: 1; fill: rgb(74, 120, 80); filter: url(&quot;#filter-38&quot;); mask: url(&quot;#mask-6&quot;);"/>
+      <rect x="50" y="106.5" width="900" height="1037" style="filter: none; stroke-width: 1; fill: url(&quot;#gradient-37&quot;); stroke: rgba(240, 250, 255, 0.28);" rx="20" ry="20"/>
       <path d="M 507 66 L 516 66 L 516 133 L 507 133 C 507 116.25 484 107.408 484 99.5 C 484 91.556 507 82.75 507 66 Z" style="filter: none; stroke: rgb(94, 98, 100); transform-box: fill-box; transform-origin: 50% 50%; fill: url(&quot;#gradient-35&quot;); mask: url(&quot;#mask-7&quot;);" transform="matrix(0, 1, -1, 0, 0.000002, 0.000001)"/>
     </g>
-    <g>
+    <g transform="matrix(1, 0, 0, 1, 0.129753, -0.079687)">
       <path style="stroke-width: 1; fill: rgba(0, 0, 0, 0.25);" d="M 70.5 107 H 929.5 A 20 20 0 0 1 949.5 127 V 258 A 0 0 0 0 1 949.5 258 H 50.5 A 0 0 0 0 1 50.5 258 V 127 A 20 20 0 0 1 70.5 107 Z" bx:shape="rect 50.5 107 899 151 0 20 20 0 20 20 0 0 0 0 0 0 2@a87f4922"/>
       <g>
         <rect x="90" y="146" width="281" height="72" style="stroke-width: 1; fill: rgb(2, 111, 246);" rx="18.156" ry="18.156"/>
@@ -116,7 +103,7 @@
       </g>
       <g>
         <rect x="745" y="146.75" width="71" height="71" style="stroke-width: 2; fill: none; stroke: rgba(216, 216, 216, 0.145);" rx="17" ry="17"/>
-        <path d="M 780.49 197.25 C 788.78 197.25 795.5 190.538 795.5 182.25 C 795.5 173.962 788.78 167.25 780.49 167.25 C 772.23 167.25 765.5 173.962 765.5 182.25 C 765.5 190.538 772.23 197.25 780.49 197.25 Z M 780.49 194.758 C 773.58 194.758 768 189.165 768 182.25 C 768 175.335 773.58 169.742 780.49 169.742 C 787.41 169.742 792.99 175.335 792.99 182.25 C 792.99 189.165 787.41 194.758 780.49 194.758 Z M 770.72 183.572 L 776.02 183.572 C 776.71 183.572 776.87 182.91 776.48 182.385 L 774.1 179.076 C 773.7 178.526 773.02 178.482 772.61 179.076 L 770.26 182.385 C 769.87 182.907 770.03 183.572 770.72 183.572 Z M 780.49 190.496 C 782.42 190.496 784.22 189.801 785.48 188.783 C 786.21 188.227 786.23 187.456 785.88 186.981 C 785.53 186.55 784.86 186.394 784.1 186.907 C 783.12 187.683 781.91 188.177 780.49 188.177 C 777.22 188.177 774.57 185.525 774.57 182.25 C 774.57 181.625 774.04 181.097 773.39 181.097 C 772.77 181.097 772.25 181.625 772.25 182.25 C 772.25 186.805 775.93 190.496 780.49 190.496 Z M 790.27 180.928 L 784.94 180.928 C 784.27 180.928 784.11 181.59 784.49 182.114 L 786.87 185.424 C 787.27 185.974 787.95 186.018 788.36 185.424 L 790.72 182.114 C 791.09 181.593 790.93 180.928 790.27 180.928 Z M 780.49 174.004 C 778.55 174.004 776.76 174.699 775.49 175.717 C 774.76 176.273 774.73 177.044 775.11 177.519 C 775.45 177.95 776.11 178.106 776.86 177.593 C 777.84 176.816 779.07 176.323 780.49 176.323 C 783.74 176.323 786.42 178.975 786.42 182.25 C 786.42 182.874 786.94 183.403 787.57 183.403 C 788.21 183.403 788.72 182.874 788.72 182.25 C 788.72 177.695 785.03 174.004 780.49 174.004 Z" data-clipstroke-keyframes="0 0 0 3.2390633 3.13541 0 0.3000111 3.3389652 3.0006814 0 1 3.5764952 3.670106 0 0 5.1380463 5.2416854 0 0.30091137 5.339478 5.0006857 0 1 5.578174 5.670354" style="stroke-width: 1; fill: rgb(255, 255, 255);"/>
+        <path class="monochrome-0 multicolor-0:tintColor hierarchical-0:primary SFSymbolsPreviewWireframe" d="M 771.509 174.065 C 770.822 174.826 770.099 174.77 769.561 174.399 C 768.948 173.935 768.688 172.97 769.394 172.19 C 772.122 169.165 776.094 167.272 780.493 167.272 C 787.81 167.272 793.895 172.493 795.221 179.447 L 797.197 179.447 C 798.348 179.447 798.645 180.245 798.014 181.136 L 794.711 185.832 C 794.19 186.575 793.411 186.556 792.91 185.832 L 789.606 181.118 C 788.993 180.245 789.272 179.447 790.423 179.447 L 792.326 179.447 C 791.062 174.081 786.247 170.093 780.493 170.093 C 776.929 170.093 773.737 171.634 771.509 174.065 Z M 762.99 183.364 L 766.294 178.668 C 766.814 177.925 767.593 177.944 768.095 178.668 L 771.398 183.383 C 772.011 184.255 771.714 185.053 770.563 185.053 L 768.677 185.053 C 769.937 190.419 774.739 194.408 780.493 194.408 C 784.056 194.408 787.267 192.867 789.494 190.435 C 790.181 189.674 790.905 189.73 791.425 190.101 C 792.056 190.565 792.298 191.53 791.611 192.31 C 788.864 195.335 784.91 197.228 780.493 197.228 C 773.192 197.228 767.109 192.007 765.783 185.053 L 763.807 185.053 C 762.638 185.053 762.359 184.255 762.99 183.364 Z" style="stroke-width: 1; fill: rgb(255, 255, 255);"/>
       </g>
       <g>
         <rect x="838" y="146.75" width="71" height="71" style="stroke-width: 2; fill: none; stroke: rgba(216, 216, 216, 0.153);" rx="17" ry="17"/>
@@ -131,18 +118,18 @@
     </g>
     <rect x="70" y="412" width="860" height="4" style="stroke-width: 1; fill: rgba(255, 255, 255, 0.15);"/>
     <g>
-      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="501.698">Zoom</text>
+      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="501.698">Size</text>
       <g>
-        <rect x="224" y="457" width="220" height="70" style="stroke-width: 1.419; fill: rgba(2, 2, 2, 0.8);" rx="35" ry="35"/>
+        <rect x="203" y="457" width="240" height="70" style="stroke-width: 1.419; fill: rgba(2, 2, 2, 0.8);" rx="35" ry="35"/>
         <g>
-          <ellipse style="stroke-width: 4; stroke: rgb(255, 255, 255); fill: rgb(63, 63, 63);" cx="258.5" cy="492" rx="22.5" ry="22.5"/>
-          <line style="stroke-linecap: round; fill: none; stroke-width: 4; stroke: rgb(255, 255, 255);" x1="248.501" y1="492" x2="268.501" y2="492"/>
+          <ellipse style="stroke-width: 4; stroke: rgb(255, 255, 255); fill: rgb(63, 63, 63);" cx="237.5" cy="492" rx="22.5" ry="22.5"/>
+          <line style="stroke-linecap: round; fill: none; stroke-width: 4; stroke: rgb(255, 255, 255);" x1="227.501" y1="492" x2="247.501" y2="492"/>
         </g>
-        <text style="fill: rgb(255, 255, 255); font-family: Menlo; font-size: 32.6px; stroke-width: 1.419px; text-anchor: middle; white-space: pre;" x="334" y="503.362">1</text>
+        <text style="fill: rgb(255, 255, 255); font-family: Menlo; font-size: 32.6px; stroke-width: 1.419; text-anchor: middle; white-space: pre;" x="323" y="503.362">100</text>
         <g>
-          <ellipse style="stroke-width: 4; stroke: rgb(255, 255, 255); fill: rgb(63, 63, 63);" cx="409" cy="492" rx="22.5" ry="22.5"/>
-          <line style="stroke-linecap: round; fill: none; stroke-width: 4; stroke: rgb(255, 255, 255);" x1="398.998" y1="492" x2="418.997" y2="492"/>
-          <line style="stroke-linecap: round; fill: none; stroke-width: 4; transform-origin: 833px 623.084px; stroke: rgb(255, 255, 255);" x1="408.994" y1="501.995" x2="408.993" y2="481.995"/>
+          <ellipse style="stroke-width: 4; stroke: rgb(255, 255, 255); fill: rgb(63, 63, 63);" cx="408.5" cy="492" rx="22.5" ry="22.5"/>
+          <line style="stroke-linecap: round; fill: none; stroke-width: 4; stroke: rgb(255, 255, 255);" x1="398.498" y1="492" x2="418.497" y2="492"/>
+          <line style="stroke-linecap: round; fill: none; stroke-width: 4; stroke: rgb(255, 255, 255); transform-origin: 832.5px 623.084px;" x1="408.494" y1="501.995" x2="408.493" y2="481.995"/>
         </g>
       </g>
     </g>
@@ -166,12 +153,12 @@
     <g>
       <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="636.698">Enlarge Icon on Hover</text>
       <g>
-        <rect x="703" y="602" width="155" height="49" style="stroke-width: 1; fill: rgba(2, 2, 2, 0.8);" rx="24.5" ry="24.5"/>
-        <g>
+        <rect x="693" y="602" width="165" height="49" style="stroke-width: 1; fill: rgba(2, 2, 2, 0.8);" rx="24.5" ry="24.5"/>
+        <g transform="matrix(1, 0, 0, 1, -9.5, 0)">
           <ellipse style="stroke-width: 3; stroke: rgb(255, 255, 255); fill: rgb(56, 56, 56);" cx="727.5" cy="626.5" rx="16" ry="16"/>
           <line style="stroke-width: 3; stroke-linecap: round; fill: none; stroke: rgb(255, 255, 255);" x1="720.5" y1="626.501" x2="734.5" y2="626.5"/>
         </g>
-        <text style="fill: rgb(255, 255, 255); font-family: Menlo; font-size: 23px; text-anchor: middle; white-space: pre;" x="780.5" y="634.466">1.2</text>
+        <text style="fill: rgb(255, 255, 255); font-family: Menlo; font-size: 23px; text-anchor: middle; white-space: pre;" x="775.5" y="634.466">x1.2</text>
         <g>
           <ellipse style="stroke-width: 3; stroke: rgb(255, 255, 255); fill: rgb(63, 63, 63);" cx="833.5" cy="626.5" rx="16" ry="16"/>
           <line style="stroke-width: 3; stroke-linecap: round; fill: none; stroke: rgb(255, 255, 255);" x1="826.5" y1="626.5" x2="840.5" y2="626.501"/>
@@ -182,47 +169,40 @@
     <g>
       <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="708.698">Show Icon Title</text>
       <g>
-        <rect x="740" y="682" width="80" height="32" style="fill: rgb(37, 203, 64); stroke-width: 1;" rx="16" ry="16"/>
-        <rect x="778" y="688" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-5&quot;);" rx="10" ry="10"/>
+        <rect x="735.5" y="682" width="80" height="32" style="fill: rgb(37, 203, 64); stroke-width: 1;" rx="16" ry="16"/>
+        <rect x="773.5" y="688" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-5&quot;);" rx="10" ry="10"/>
       </g>
     </g>
     <g>
       <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="780.698">Hide on Misclick</text>
       <g>
-        <rect x="740" y="753.814" width="80" height="32" style="fill: rgb(142, 142, 147); stroke-width: 1;" rx="16" ry="16"/>
-        <rect x="746" y="759.814" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-39&quot;);" rx="10" ry="10"/>
+        <rect x="735.5" y="753.814" width="80" height="32" style="fill: rgb(142, 142, 147); stroke-width: 1;" rx="16" ry="16"/>
+        <rect x="741.5" y="759.814" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-39&quot;);" rx="10" ry="10"/>
       </g>
     </g>
     <g>
-      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="852.698">Sticky Grid</text>
+      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre; stroke-width: 1;" x="130" y="852.706">Show Window Title Buttons</text>
       <g>
-        <rect x="740" y="826" width="80" height="32" style="fill: rgb(142, 142, 147); stroke-width: 1;" rx="16" ry="16"/>
-        <rect x="746" y="832" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-40&quot;);" rx="10" ry="10"/>
+        <rect x="735.5" y="826.008" width="80" height="32" style="fill: rgb(37, 203, 64); stroke-width: 1;" rx="16" ry="16"/>
+        <rect x="773.5" y="832.008" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-1&quot;);" rx="10" ry="10"/>
       </g>
     </g>
+    <rect x="70" y="898.734" width="860" height="4" style="stroke-width: 1; fill: rgba(255, 255, 255, 0.15);"/>
     <g>
-      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="923.972">Show Window Title Buttons</text>
+      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre; stroke-width: 1;" x="130" y="972.434">Background</text>
       <g>
-        <rect x="740" y="897.274" width="80" height="32" style="fill: rgb(142, 142, 147); stroke-width: 1;" rx="16" ry="16"/>
-        <rect x="746" y="903.274" width="36" height="20" style="fill: rgb(255, 255, 255); stroke-width: 1; filter: url(&quot;#filter-41&quot;);" rx="10" ry="10"/>
+        <rect x="735.5" y="943.734" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgb(223, 241, 249);" rx="19" ry="19"/>
+        <rect x="735.5" y="943.734" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgba(0, 0, 0, 0.1); mask: url(&quot;#mask-8&quot;);" rx="19" ry="19"/>
+        <rect x="736" y="943.734" width="79" height="38" style="stroke-dasharray: 2; fill: none; stroke: rgb(0, 0, 0); stroke-width: 0.978;" rx="19" ry="19"/>
       </g>
     </g>
-    <rect x="70" y="970" width="860" height="4" style="stroke-width: 1; fill: rgba(255, 255, 255, 0.15);"/>
     <g>
-      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="1043.7">Background</text>
+      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre; stroke-width: 1;" x="130" y="1052.37">Background (Dark Scheme)</text>
       <g>
-        <rect x="740" y="1015" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgb(223, 241, 249);" rx="19" ry="19"/>
-        <rect x="740" y="1015" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgba(0, 0, 0, 0.1); mask: url(&quot;#mask-8&quot;);" rx="19" ry="19"/>
-        <rect x="740.5" y="1015" width="79" height="38" style="stroke-dasharray: 2; fill: none; stroke: rgb(0, 0, 0); stroke-width: 0.978;" rx="19" ry="19"/>
+        <rect x="735.5" y="1024.73" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgb(107, 107, 127);" rx="19" ry="19"/>
+        <rect x="735.5" y="1024.73" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgba(0, 0, 0, 0.2); mask: url(&quot;#mask-9&quot;);" rx="19" ry="19"/>
+        <rect x="736" y="1024.73" width="79" height="38" style="stroke-dasharray: 2; fill: none; stroke: rgb(0, 0, 0); stroke-width: 0.978;" rx="19" ry="19"/>
       </g>
-    </g>
-    <g>
-      <rect x="740" y="1096" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgb(107, 107, 127);" rx="19" ry="19"/>
-      <rect x="740" y="1096" width="80" height="38" style="stroke-dasharray: 2; stroke-width: 1; fill: rgba(0, 0, 0, 0.2); mask: url(&quot;#mask-9&quot;);" rx="19" ry="19"/>
-      <rect x="740.5" y="1096" width="79" height="38" style="stroke-dasharray: 2; fill: none; stroke: rgb(0, 0, 0); stroke-width: 0.978;" rx="19" ry="19"/>
-    </g>
-    <g>
-      <text style="fill: rgb(255, 255, 255); font-family: &quot;SF Pro&quot;; font-size: 28px; font-weight: 700; letter-spacing: -0.2px; white-space: pre;" x="130" y="1123.64">Background (Dark Scheme)</text>
     </g>
   </g>
 </svg>
