@@ -12,7 +12,7 @@
 **RocketApp Launcher** is an alternative app Launcher for macOS.
 
 Launcher is a single-window application.  
-The main window of the Launcher contains a grid of 30x30 cells.  
+The main window of the Launcher contains a grid of 45x45 cells.  
 It has 2 operating modes: viewing mode and editing mode.
 
 In editing mode, the user can place 1 large icon or 4 small application icons in any cell of this grid.  
