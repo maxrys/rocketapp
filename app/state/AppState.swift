@@ -11,9 +11,7 @@ import SwiftData
 
     enum FoundProfileKind: String {
         case userDefault = "UserDefault"
-        case embedded    = "Embedded"
         case first       = "First"
-        case newEmbedded = "New Embedded"
         case new         = "New"
         case existing    = "Existing"
     }
@@ -31,11 +29,9 @@ import SwiftData
     }
 
     @ObservationIgnored var profileNewID: ProfileID {
-        self.profiles.isEmpty ?
-            ThisApp.EMBEDDED_PROFILE_ID + 1 :
-            self.profiles.reduce(into: ProfileID()) { (result, item) in
-                result = max(result, item.value.ID)
-            } + 1
+        self.profiles.reduce(into: ProfileID(0)) { (result, item) in
+            result = max(result, item.value.ID)
+        } + 1
     }
 
     @ObservationIgnored var profilesList: [ProfileID: ProfileTitle] {
@@ -49,44 +45,46 @@ import SwiftData
 
     private init() {
         self.profiles = ProfileValue.modelSelectAll()
-        self.profileFindAndActivate()
+        self.profileFindAndActivate(isOnInit: true)
     }
 
-    private func profileFindAndActivate() {
+    private func profileFindAndActivate(isOnInit: Bool = false) {
         /* load the last used profile */
         if let ID = UserDefaults.standard.object(forKey: "profileID") as? ProfileID {
             if let profile = self.profiles[ID] {
-                if (self.profileSetCurrent(profile.ID, isRegisterToDefaults: false, kind: .userDefault)) {
+                if (self.profileSetCurrent(profile.ID, isOnInit: isOnInit, isRegisterToDefaults: false, kind: .userDefault)) {
                     return
                 }
             }
         }
-        /* load embedded profile */
-        if let profile = self.profiles[ThisApp.EMBEDDED_PROFILE_ID] {
-            if (self.profileSetCurrent(profile.ID, kind: .embedded)) {
-                return
-            }
-        }
         /* load first profile */
         if let profile = self.profiles.sorted(order: .valueAscending).first?.value {
-            if (self.profileSetCurrent(profile.ID, kind: .first)) {
+            if (self.profileSetCurrent(profile.ID, isOnInit: isOnInit, kind: .first)) {
                 return
             }
         }
-        /* seed and load embedded profile */
-        if (self.profileInsert(ProfileValue.embeddedProfile, kind: .newEmbedded)) {
-            if (self.profileSetCurrent(ProfileValue.embeddedProfile.ID, kind: .newEmbedded)) {
+        /* seed and load new profile */
+        let newProfile = ProfileValue.generateNewProfile(ID: 1)
+        if (self.profileInsert(newProfile, kind: .new)) {
+            if (self.profileSetCurrent(newProfile.ID, isOnInit: isOnInit, kind: .new)) {
                 return
             }
         }
         /* else */
-        fatalError("Unable to set profile!")
+        let alert = NSAlert()
+        alert.messageText = "The application will be force closed."
+        alert.informativeText = "Unable to set profile!"
+        alert.alertStyle = .critical
+        alert.addButton(withTitle: "ОК")
+        alert.runModal()
+        NSApp.terminate(nil)
     }
 
     func profileSetCurrent(
         _ ID: ProfileID,
+        isOnInit: Bool = false,
+        isReloadCells: Bool = true,
         isRegisterToDefaults: Bool = true,
-        isUpdateCells: Bool = true,
         kind: FoundProfileKind
     ) -> Bool {
         if let profile = self.profiles[ID] {
@@ -96,18 +94,20 @@ import SwiftData
                 UserDefaults.standard.set(ID, forKey: "profileID")
                 Logger.customLog("Profile (ID: \(ID) | kind: \(kind)) has been added to UserDefaults.")
             }
-            if (isUpdateCells) {
-                self.cellsReload()
+            let isNoApps = CellValue.modelSelectCount(profileID: profile.ID) == 0
+            if (isReloadCells && !(isOnInit && isNoApps)) {
+                TaskAppsLoad.run(
+                    profileID: self.currentProfile.ID
+                )
             }
             return true
+        } else {
+            return false
         }
-        return false
     }
 
-    func cellsReload() {
-        TaskAppsLoad.run(
-            profileID: self.currentProfile.ID
-        )
+    func profilesCount() -> Int {
+        self.profiles.count
     }
 
     func profileSelect(_ ID: ProfileID) -> ProfileValue? {

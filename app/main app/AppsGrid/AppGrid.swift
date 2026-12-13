@@ -27,6 +27,7 @@ struct AppGrid: View, BackgroundColorProtocol {
 
     @FocusState private var focusedScene: FocusedScene?
 
+    @State private var scrollPosition: ScrollPosition = ScrollPosition()
     @State private var cameraFrame = ValueState<CGRect>(Self.CAMERA_FRAME_DEFAULT)
     @State private var isIdle: Bool = true
     @State private var vmGrid: VMGrid!
@@ -58,21 +59,25 @@ struct AppGrid: View, BackgroundColorProtocol {
     }
 
     public var body: some View {
-        ScrollView([.horizontal, .vertical], showsIndicators: true) {
+        ScrollView([.horizontal, .vertical], showsIndicators: true /* self.isEditMode.value */ ) {
             ZStack {
                 self.vmGrid
                     .focusable()
                     .focused(self.$focusedScene, equals: .vmGrid)
-                    .zIndex(self.isEditMode.value ? 0 : 1)
+                    .zIndex (self.isEditMode.value ? 0.0 : 1.0)
                     .opacity(self.isEditMode.value ? 0.0 : 1.0)
                 self.emGrid
                     .focusable()
                     .focused(self.$focusedScene, equals: .emGrid)
-                    .zIndex(self.isEditMode.value ? 1 : 0)
+                    .zIndex (self.isEditMode.value ? 1.0 : 0.0)
                     .opacity(self.isEditMode.value ? 1.0 : 0.0)
             }
         }
+        .onTapGesture {
+            self.gridInfo.onMisclick()
+        }
      // .scrollBounceBehavior(.basedOnSize, axes: [.horizontal, .vertical])
+        .scrollPosition(self.$scrollPosition)
         .onScrollPhaseChange { oldPhase, newPhase in
             if (newPhase != oldPhase) {
                 if (newPhase == .idle && self.isIdle != true) { self.isIdle.toggle() }
@@ -96,7 +101,7 @@ struct AppGrid: View, BackgroundColorProtocol {
             self.onChangeData(oldState, newState)
             self.updateCameraFrame()
         }
-        .onChange(of: self.parentSize) { _, newValue in
+        .onChange(of: self.parentSize) { _, _ in
             self.updateCameraFrame()
         }
         .onChange(of: self.isEditMode.value) { _, isEditMode in
@@ -104,6 +109,7 @@ struct AppGrid: View, BackgroundColorProtocol {
                  { self.focusedScene = .emGrid }
             else { self.focusedScene = .vmGrid }
             self.updateCameraFrame()
+            self.updateScrollPosition()
         }
         .task {
             self.onFirstLaunch()
@@ -111,6 +117,34 @@ struct AppGrid: View, BackgroundColorProtocol {
                  { self.focusedScene = .emGrid }
             else { self.focusedScene = .vmGrid }
             self.updateCameraFrame()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("onFinishCellsReload"))) { _ in
+            self.updateScrollPosition()
+        }
+    }
+
+    private func updateScrollPosition() {
+        if self.isEditMode.value, let topLeadingCell = self.appState.cells.topLeadingCell {
+            let topLeadingPoint = self.gridInfo.addressToPoint(
+                CellAddressValue(
+                    rowNum: topLeadingCell.rowNum,
+                    colNum: topLeadingCell.colNum,
+                    sector: 0
+                )
+            )
+            Task {
+                self.scrollPosition.scrollTo(
+                    x:                                  topLeadingPoint.x - 100,
+                    y: self.gridInfo.sceneSize.height - topLeadingPoint.y - 100,
+                )
+            }
+        } else {
+            Task {
+                self.scrollPosition.scrollTo(
+                    x: 0,
+                    y: 0,
+                )
+            }
         }
     }
 

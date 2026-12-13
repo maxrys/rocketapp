@@ -32,6 +32,10 @@ struct TaskAppsAddDefault {
                 for (index, bundleID_cellAddress_pair) in defaultProfileApps.enumerated() {
 
                     if (Task.isCancelled) {
+                        NotificationCenter.default.post(
+                            name: NSNotification.Name("onFinishCellsReload"),
+                            object: nil
+                        )
                         return
                     }
 
@@ -91,6 +95,11 @@ struct TaskAppsAddDefault {
                 state.inProgress = false
                 state.report.removeAll()
             }
+
+            NotificationCenter.default.post(
+                name: NSNotification.Name("onFinishCellsReload"),
+                object: nil
+            )
 
         }
     }

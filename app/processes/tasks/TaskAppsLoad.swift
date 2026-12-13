@@ -81,6 +81,11 @@ struct TaskAppsLoad {
                 state.report.removeAll()
             }
 
+            NotificationCenter.default.post(
+                name: NSNotification.Name("onFinishCellsReload"),
+                object: nil
+            )
+
         }
     }
 

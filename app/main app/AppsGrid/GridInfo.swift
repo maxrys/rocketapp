@@ -18,10 +18,14 @@ final class GridInfo {
     public var background: ColorHSBValue
 
     public var sceneSize: CGSize {
-        CGSize(
-            width : CGFloat(self.gridPadding * 2) + (CGFloat(self.cols) * CGFloat(self.cellSize)) + (CGFloat(self.cols - 1) * CGFloat(self.cellSpacing)),
-            height: CGFloat(self.gridPadding * 2) + (CGFloat(self.rows) * CGFloat(self.cellSize)) + (CGFloat(self.rows - 1) * CGFloat(self.cellSpacing))
-        )
+        let padding  = CGFloat(self.gridPadding) * 2
+        let cellSize = CGFloat(self.cellSize)
+        let spacing  = CGFloat(self.cellSpacing)
+        let cols     = CGFloat(self.cols)
+        let rows     = CGFloat(self.rows)
+        let width    = padding + (cols * cellSize) + (max(0, cols - 1) * spacing)
+        let height   = padding + (rows * cellSize) + (max(0, rows - 1) * spacing)
+        return CGSize(width: width, height: height)
     }
 
     public let onClickApp          : (CellAddressValue) -> Void
@@ -29,6 +33,7 @@ final class GridInfo {
     public let onClickAppDelete    : (CellAddressValue) -> Void
     public let onAppDrop           : (CellAddressValue, CellAddressValue) -> Void
     public let onAppDropFromOutside: (CellAddressValue, AppValue) -> Void
+    public let onMisclick          : () -> Void
 
     init(
         cellSize            : UInt          = ThisApp.CELL_SIZE_DEFAULT,
@@ -41,6 +46,7 @@ final class GridInfo {
         onClickAppDelete    : @escaping (CellAddressValue) -> Void,
         onAppDrop           : @escaping (CellAddressValue, CellAddressValue) -> Void,
         onAppDropFromOutside: @escaping (CellAddressValue, AppValue) -> Void,
+        onMisclick          : @escaping () -> Void
     ) {
         self.cellSize             = cellSize
         self.cellSpacing          = cellSpacing
@@ -52,6 +58,7 @@ final class GridInfo {
         self.onClickAppDelete     = onClickAppDelete
         self.onAppDrop            = onAppDrop
         self.onAppDropFromOutside = onAppDropFromOutside
+        self.onMisclick           = onMisclick
     }
 
     internal func addressToPoint(_ address: CellAddressValue) -> CGPoint {

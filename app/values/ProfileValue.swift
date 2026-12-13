@@ -28,24 +28,6 @@ import SwiftUI
     public var winFrameViewMode: CGRect      { didSet { if (oldValue != winFrameViewMode)      { _ = self.modelUpdate() } } }
     public var winFrameEditMode: CGRect      { didSet { if (oldValue != winFrameEditMode)      { _ = self.modelUpdate() } } }
 
-    static var embeddedProfile: Self {
-        Self(
-            ID                   : ThisApp.EMBEDDED_PROFILE_ID,
-            title                : NSLocalizedString(ThisApp.TITLE_DEFAULT, comment: ""),
-            cellSize             : ThisApp.CELL_SIZE_DEFAULT,
-            cellSpacing          : ThisApp.CELL_SPACING_DEFAULT,
-            iconOnHoverZoom      : ThisApp.HOVER_ZOOM_DEFAULT,
-            isShowIconTitle      : ThisApp.IS_SHOW_ICON_TITLE_DEFAULT,
-            isHideOnMisclick     : ThisApp.IS_HIDE_ON_MISCLICK_DEFAULT,
-            isStickyGrid         : ThisApp.IS_STICKY_GRID_DEFAULT,
-            isShowWinTitleButtons: ThisApp.IS_SHOW_WINDOW_TITLE_BUTTONS_DEFAULT,
-            background           : ThisApp.WINDOW_BACKGROUND_DEFAULT,
-            backgroundDark       : ThisApp.WINDOW_BACKGROUND_DARK_DEFAULT,
-            winFrameViewMode     : ThisApp.WINDOW_FRAME_VIEW_MODE_DEFAULT,
-            winFrameEditMode     : ThisApp.WINDOW_FRAME_EDIT_MODE_DEFAULT
-        )
-    }
-
     init(
         ID: ProfileID,
         title: ProfileTitle,
@@ -91,6 +73,56 @@ import SwiftUI
         self.backgroundDark        = ColorHSBValue(decode: modelProfile.backgroundDark)   ?? ThisApp.WINDOW_BACKGROUND_DARK_DEFAULT
         self.winFrameViewMode      = CGRect       (decode: modelProfile.winFrameViewMode) ?? ThisApp.WINDOW_FRAME_VIEW_MODE_DEFAULT
         self.winFrameEditMode      = CGRect       (decode: modelProfile.winFrameEditMode) ?? ThisApp.WINDOW_FRAME_EDIT_MODE_DEFAULT
+    }
+
+    static func clone(newID: ProfileID, newTitle: String? = nil, profile: ProfileValue) -> Self {
+        Self(
+            ID                   : newID,
+            title                : newTitle ?? profile.title,
+            cellSize             : profile.cellSize,
+            cellSpacing          : profile.cellSpacing,
+            iconOnHoverZoom      : profile.iconOnHoverZoom,
+            isShowIconTitle      : profile.isShowIconTitle,
+            isHideOnMisclick     : profile.isHideOnMisclick,
+            isStickyGrid         : profile.isStickyGrid,
+            isShowWinTitleButtons: profile.isShowWinTitleButtons,
+            background           : profile.background,
+            backgroundDark       : profile.backgroundDark,
+            winFrameViewMode     : profile.winFrameViewMode,
+            winFrameEditMode     : profile.winFrameEditMode
+        )
+    }
+
+    static func generateNewProfile(ID: ProfileID, title: String? = nil) -> Self {
+        var winFrameViewMode = ThisApp.WINDOW_FRAME_VIEW_MODE_DEFAULT
+        var winFrameEditMode = ThisApp.WINDOW_FRAME_EDIT_MODE_DEFAULT
+
+        if let screenFrame = NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.screen?.visibleFrame ?? NSScreen.main?.visibleFrame {
+            winFrameViewMode.origin = CGPoint(
+                x: screenFrame.midX - winFrameViewMode.width  / 2,
+                y: screenFrame.midY - winFrameViewMode.height / 2
+            )
+            winFrameEditMode.origin = CGPoint(
+                x: screenFrame.midX - winFrameEditMode.width  / 2,
+                y: screenFrame.midY - winFrameEditMode.height / 2
+            )
+        }
+
+        return Self(
+            ID                   : ID,
+            title                : title ?? NSLocalizedString(ThisApp.TITLE_DEFAULT, comment: ""),
+            cellSize             : ThisApp.CELL_SIZE_DEFAULT,
+            cellSpacing          : ThisApp.CELL_SPACING_DEFAULT,
+            iconOnHoverZoom      : ThisApp.HOVER_ZOOM_DEFAULT,
+            isShowIconTitle      : ThisApp.IS_SHOW_ICON_TITLE_DEFAULT,
+            isHideOnMisclick     : ThisApp.IS_HIDE_ON_MISCLICK_DEFAULT,
+            isStickyGrid         : ThisApp.IS_STICKY_GRID_DEFAULT,
+            isShowWinTitleButtons: ThisApp.IS_SHOW_WINDOW_TITLE_BUTTONS_DEFAULT,
+            background           : ThisApp.WINDOW_BACKGROUND_DEFAULT,
+            backgroundDark       : ThisApp.WINDOW_BACKGROUND_DARK_DEFAULT,
+            winFrameViewMode     : winFrameViewMode,
+            winFrameEditMode     : winFrameEditMode
+        )
     }
 
     static func == (lhs: ProfileValue, rhs: ProfileValue) -> Bool {

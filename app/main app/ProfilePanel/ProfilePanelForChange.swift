@@ -250,7 +250,7 @@ struct ProfilePanelForChange: View {
                 isFlat: false,
                 onClick:         { self.isShowDeleteDialog = true })
             .onPressEnterOrSpace { self.isShowDeleteDialog = true }
-            .disabled(self.appState.currentProfile.ID == ThisApp.EMBEDDED_PROFILE_ID)
+            .disabled(self.appState.profilesCount() <= 1)
             .confirmationDialog("Delete profile\n \"\(self.appState.currentProfile.title)\"", isPresented: self.$isShowDeleteDialog) {
                 Button("Delete", role: .destructive, action: self.onDeleteProfile)
                 Button("Cancel", role: .cancel) {

@@ -68,6 +68,19 @@ extension Dictionary where Key == CellIDValue {
         return result
     }
 
+    internal var topLeadingCell: CellIDValue? {
+        guard let minCol = bounds?.minCol else {
+            return nil
+        }
+        var result: CellIDValue?
+        for cellID in keys where cellID.colNum == minCol {
+            if (result == nil || cellID.rowNum < result!.rowNum) {
+                result = cellID
+            }
+        }
+        return result
+    }
+
 }
 
 extension Dictionary where Key: Hashable, Value: Equatable {

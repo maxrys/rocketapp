@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 96" xmlns:bx="https://boxy-svg.com">
+  <defs>
+    <bx:guide x="24" y="0" angle="0"/>
+    <bx:guide x="0" y="24" angle="90"/>
+  </defs>
+  <ellipse style="fill: rgb(255, 97, 87); stroke: rgb(226, 65, 57); stroke-width: 2px;" cx="24" cy="24" rx="23" ry="23"/>
+  <ellipse style="fill: rgb(255, 97, 87); stroke: rgb(226, 65, 57); stroke-width: 2;" cx="24" cy="72" rx="23" ry="23"/>
+  <line style="fill: none; stroke-width: 4; stroke-linecap: round; stroke: rgb(116, 0, 0); transform-origin: -9.942px 72px;" x1="14.1" y1="62.101" x2="33.9" y2="81.9"/>
+  <line style="fill: none; stroke-width: 4; stroke-linecap: round; stroke: rgb(116, 0, 0); transform-origin: -9.942px 72px;" x1="33.9" y1="62.101" x2="14.1" y2="81.9"/>
+</svg>

@@ -7,16 +7,23 @@ import SwiftUI
 
 struct ControlPanel: View {
 
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.appState)    private var appState
-    @Environment(\.isEditMode)  private var isEditMode
+    @Environment(\.appState)   private var appState
+    @Environment(\.isEditMode) private var isEditMode
 
     public var body: some View {
         ProfilePanel()
             .padding(.horizontal, 15)
             .padding(.vertical  , 12)
             .frame(maxWidth: .infinity)
-            .background(Color.ctrlPanel.background)
+            .windowChamelionBackground(
+                backgroundTint    : Color.ctrlPanel.background,
+                backgroundTintDark: Color.ctrlPanel.background,
+                opacity    : 0.7,
+                opacityDark: 0.4
+            )
+            .overlay(alignment: .leading) {
+                self.WindowButtons()
+            }
             .overlay(alignment: .trailing) {
                 self.ButtonCloseSettingsView()
                     .offset(x: -12)
@@ -25,6 +32,16 @@ struct ControlPanel: View {
                 ShadowLine()
                     .offset(y: 5)
             }
+    }
+
+    @ViewBuilder private func WindowButtons() -> some View {
+        if (self.appState.currentProfile.isShowWinTitleButtons) {
+            VStack(spacing: 5) {
+                WindowButton(kind: .close      , onClick: { NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.hide() } )
+                WindowButton(kind: .miniaturize, onClick: { NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.miniaturize() } )
+                WindowButton(kind: .zoom       , onClick: { NSWindow.get(ThisApp.WINDOW_MAIN_ID)?.zoom() } )
+            }.padding(7)
+        }
     }
 
     @ViewBuilder private func ButtonCloseSettingsView() -> some View {
