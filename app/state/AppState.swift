@@ -16,6 +16,8 @@ import SwiftData
         case existing    = "Existing"
     }
 
+    static public let shared = AppState()
+
     public private(set) var currentProfile: ProfileValue!
 
     private var profiles: [
@@ -41,9 +43,7 @@ import SwiftData
         }
     }
 
-    static let shared = AppState()
-
-    private init() {
+    private init() { /* singletone */
         self.profiles = ProfileValue.modelSelectAll()
         self.profileFindAndActivate(isOnInit: true)
     }
