@@ -7,7 +7,7 @@ import SwiftUI
 
 @Observable final class ProcessState {
 
-    static public private(set) var shared = ProcessState()
+    static public let shared = ProcessState()
 
     internal var task: Task<Void, Never>? = nil
     internal var inProgress = false

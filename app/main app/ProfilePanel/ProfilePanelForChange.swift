@@ -102,7 +102,6 @@ struct ProfilePanelForChange: View {
                 self.ChangeProfileView_enlargeIconOnHoverConfigurator()
                 self.ChangeProfileView_showIconTitleConfigurator()
                 self.ChangeProfileView_hideOnMisclickConfigurator()
-             // self.ChangeProfileView_stickyGridConfigurator()
                 self.ChangeProfileView_showWindowTitleButtonsConfigurator()
             }
             .padding(.horizontal, 40)
@@ -179,14 +178,6 @@ struct ProfilePanelForChange: View {
         self.TitleView(NSLocalizedString("Hide on Misclick", comment: ""))
         ToggleCustom(
             isOn: self.appState.currentProfile.getBinding(\.isHideOnMisclick),
-            isFlexible: true
-        )
-    }
-
-    @ViewBuilder private func ChangeProfileView_stickyGridConfigurator() -> some View {
-        self.TitleView(NSLocalizedString("Sticky Grid", comment: ""))
-        ToggleCustom(
-            isOn: self.appState.currentProfile.getBinding(\.isStickyGrid),
             isFlexible: true
         )
     }
