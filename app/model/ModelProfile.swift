@@ -7,7 +7,7 @@ import os
 import AppKit
 import SwiftData
 
-@Model final class ModelProfile {
+@Model nonisolated final class ModelProfile {
 
     typealias SELF = ModelProfile
 

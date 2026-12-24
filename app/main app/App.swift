@@ -55,8 +55,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     static let WINDOW_FRAME_VIEW_MODE_MIN              = CGRect(x: 0, y: 0, width: 100, height: 100)
     static let WINDOW_FRAME_EDIT_MODE_MIN              = CGRect(x: 0, y: 0, width: 550, height: 300)
 
-    static let WINDOW_FRAME_VIEW_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 300, height: 300)
-    static let WINDOW_FRAME_EDIT_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 600, height: 300)
+    nonisolated static let WINDOW_FRAME_VIEW_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 300, height: 300)
+    nonisolated static let WINDOW_FRAME_EDIT_MODE_DEFAULT = CGRect(x: 0, y: 0, width: 600, height: 300)
 
     static let WINDOW_BACKGROUND_DEFAULT      = ColorHSBValue(0.55, 0.15, 0.97, 0.70)
     static let WINDOW_BACKGROUND_DARK_DEFAULT = ColorHSBValue(0.67, 0.38, 0.28, 0.70)
@@ -71,24 +71,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     static let IS_STICKY_GRID_DEFAULT = false
     static let IS_SHOW_WINDOW_TITLE_BUTTONS_DEFAULT = true
 
-    static let GRID_COLS: UInt8 = 45
-    static let GRID_ROWS: UInt8 = 45
-    static let GRID_PADDING: UInt = 20
+    nonisolated static let GRID_COLS: UInt8 = 45
+    nonisolated static let GRID_ROWS: UInt8 = 45
+    nonisolated static let GRID_PADDING: UInt = 20
 
-    static let CELL_SIZE_MIN: UInt = 50
-    static let CELL_SIZE_MAX: UInt = 150
-    static let CELL_SIZE_DEFAULT: UInt = 100
-    static let CELL_SIZE_STEP: UInt = 10
+    nonisolated static let CELL_SIZE_MIN: UInt = 50
+    nonisolated static let CELL_SIZE_MAX: UInt = 150
+    nonisolated static let CELL_SIZE_DEFAULT: UInt = 100
+    nonisolated static let CELL_SIZE_STEP: UInt = 10
 
-    static let CELL_SPACING_MIN: UInt = 0
-    static let CELL_SPACING_MAX: UInt = 30
-    static let CELL_SPACING_DEFAULT: UInt = 20
-    static let CELL_SPACING_STEP: UInt = 5
+    nonisolated static let CELL_SPACING_MIN: UInt = 0
+    nonisolated static let CELL_SPACING_MAX: UInt = 30
+    nonisolated static let CELL_SPACING_DEFAULT: UInt = 20
+    nonisolated static let CELL_SPACING_STEP: UInt = 5
 
-    static let HOVER_ZOOM_MIN: Decimal = 1.0
-    static let HOVER_ZOOM_MAX: Decimal = 1.3
-    static let HOVER_ZOOM_DEFAULT: Decimal = 1.2
-    static let HOVER_ZOOM_STEP: Decimal = 0.1
+    nonisolated static let HOVER_ZOOM_MIN: Decimal = 1.0
+    nonisolated static let HOVER_ZOOM_MAX: Decimal = 1.3
+    nonisolated static let HOVER_ZOOM_DEFAULT: Decimal = 1.2
+    nonisolated static let HOVER_ZOOM_STEP: Decimal = 0.1
 
     private let appState     = EnvironmentValues().appState
     private let processState = EnvironmentValues().processState

@@ -19,7 +19,7 @@ struct TaskAppsAddDefault {
 
         ProcessState.shared.task = Task {
 
-            let process: () async -> Void = {
+            let process: @MainActor () async -> Void = {
 
                 let embeddedApps = PL_embeddedApps.selectList()
                 let defaultProfileApps = PL_defaultProfileApps.selectList()

@@ -91,12 +91,19 @@ internal struct DropFromOutside: DropDelegate {
         }
         provider.loadItem(forTypeIdentifier: "public.item", options: nil) { item, error in
             if let error {
-                Logger.customLog("onDropApp error: \(error.localizedDescription)")
+                let message = error.localizedDescription
+                Task { @MainActor in
+                    Logger.customLog("onDropApp error: \(message)")
+                }
+                return
+            }
+            guard let appURL = item as? URL else {
                 return
             }
             Task { @MainActor in
-                guard let appURL = item as? URL       else { return }
-                guard let appValue = AppValue(appURL) else { return }
+                guard let appValue = AppValue(appURL) else {
+                    return
+                }
                 self.onAppDropFromOutside(node.address, appValue)
             }
         }

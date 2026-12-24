@@ -21,7 +21,7 @@ struct TaskAppsAudit {
 
         ProcessState.shared.task = Task {
 
-            let process: () async -> Void = {
+            let process: @MainActor () async -> Void = {
                 let data = AppState.shared.cells
                 for (index, cellID_cellValue_pair) in data.enumerated() {
 

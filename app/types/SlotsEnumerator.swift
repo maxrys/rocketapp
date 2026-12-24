@@ -3,7 +3,7 @@
 /* ### Copyright © 2026—2027 Maxim Rysevets. All rights reserved. ### */
 /* ################################################################## */
 
-final class SlotsEnumerator: Sequence, IteratorProtocol {
+final class SlotsEnumerator: @MainActor Sequence, IteratorProtocol {
 
     typealias Element = [Any]
 

@@ -7,7 +7,7 @@ import CoreGraphics
 
 extension CGRect {
 
-    static private let ENCODING_SEPARATOR = "|"
+    nonisolated static private let ENCODING_SEPARATOR = "|"
 
     init(minX: CGFloat, minY: CGFloat, maxX: CGFloat, maxY: CGFloat) {
         self.init(
@@ -28,7 +28,7 @@ extension CGRect {
         self.init(x: x, y: y, width: w, height: h)
     }
 
-    public func encode() -> String {
+    nonisolated public func encode() -> String {
         "\(self.minX  )" + Self.ENCODING_SEPARATOR +
         "\(self.minY  )" + Self.ENCODING_SEPARATOR +
         "\(self.width )" + Self.ENCODING_SEPARATOR +

@@ -7,7 +7,7 @@ import os
 import AppKit
 import SwiftData
 
-@Model final class ModelCell {
+@Model nonisolated final class ModelCell {
 
     typealias SELF = ModelCell
 

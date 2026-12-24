@@ -19,7 +19,7 @@ struct TaskAppsLoad {
 
         ProcessState.shared.task = Task {
 
-            let process: () async -> Void = {
+            let process: @MainActor () async -> Void = {
 
                 let data: CellsDataSource = CellValue.modelSelect(
                     profileID: profileID
