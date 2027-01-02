@@ -92,7 +92,7 @@ import SwiftData
         return result
     }
 
-    @MainActor static func insert(_ item: SELF) -> Bool {
+    @MainActor @discardableResult static func insert(_ item: SELF) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             let fetchRequest = FetchDescriptor<SELF>(predicate: self.predicate(ID: item.id, profileID: item.profileID))
@@ -107,7 +107,7 @@ import SwiftData
         return false
     }
 
-    @MainActor static func update(_ item: SELF, autoInsert: Bool = false) -> Bool {
+    @MainActor @discardableResult static func update(_ item: SELF, autoInsert: Bool = false) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             let fetchRequest = FetchDescriptor<SELF>(predicate: self.predicate(ID: item.id, profileID: item.profileID))
@@ -127,7 +127,7 @@ import SwiftData
         return false
     }
 
-    @MainActor static func delete(profileID: ProfileID) -> Bool {
+    @MainActor @discardableResult static func delete(profileID: ProfileID) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             try modelContext.delete(
@@ -143,7 +143,7 @@ import SwiftData
         return false
     }
 
-    @MainActor static func delete(ID: CellAddressValue.Raw, profileID: ProfileID) -> Bool {
+    @MainActor @discardableResult static func delete(ID: CellAddressValue.Raw, profileID: ProfileID) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             try modelContext.delete(
@@ -160,7 +160,7 @@ import SwiftData
         return false
     }
 
-    @MainActor static func delete(IDs: [CellAddressValue.Raw], profileID: ProfileID) -> Bool {
+    @MainActor @discardableResult static func delete(IDs: [CellAddressValue.Raw], profileID: ProfileID) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             try modelContext.delete(

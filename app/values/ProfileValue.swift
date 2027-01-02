@@ -15,18 +15,18 @@ import SwiftUI
     }
 
     public let ID: ProfileID
-    public var title: ProfileTitle           { didSet { if (oldValue != title)                 { _ = self.modelUpdate() } } }
-    public var cellSize: UInt                { didSet { if (oldValue != cellSize)              { _ = self.modelUpdate() } } }
-    public var cellSpacing: UInt             { didSet { if (oldValue != cellSpacing)           { _ = self.modelUpdate() } } }
-    public var iconOnHoverZoom: Decimal      { didSet { if (oldValue != iconOnHoverZoom)       { _ = self.modelUpdate() } } }
-    public var isShowIconTitle: Bool         { didSet { if (oldValue != isShowIconTitle)       { _ = self.modelUpdate() } } }
-    public var isHideOnMisclick: Bool        { didSet { if (oldValue != isHideOnMisclick)      { _ = self.modelUpdate() } } }
-    public var isStickyGrid: Bool            { didSet { if (oldValue != isStickyGrid)          { _ = self.modelUpdate() } } }
-    public var isShowWinTitleButtons: Bool   { didSet { if (oldValue != isShowWinTitleButtons) { _ = self.modelUpdate() } } }
-    public var background: ColorHSBValue     { didSet { if (oldValue != background)            { _ = self.modelUpdate() } } }
-    public var backgroundDark: ColorHSBValue { didSet { if (oldValue != backgroundDark)        { _ = self.modelUpdate() } } }
-    public var winFrameViewMode: CGRect      { didSet { if (oldValue != winFrameViewMode)      { _ = self.modelUpdate() } } }
-    public var winFrameEditMode: CGRect      { didSet { if (oldValue != winFrameEditMode)      { _ = self.modelUpdate() } } }
+    public var title: ProfileTitle           { didSet { if (oldValue != title)                 { self.modelUpdate() } } }
+    public var cellSize: UInt                { didSet { if (oldValue != cellSize)              { self.modelUpdate() } } }
+    public var cellSpacing: UInt             { didSet { if (oldValue != cellSpacing)           { self.modelUpdate() } } }
+    public var iconOnHoverZoom: Decimal      { didSet { if (oldValue != iconOnHoverZoom)       { self.modelUpdate() } } }
+    public var isShowIconTitle: Bool         { didSet { if (oldValue != isShowIconTitle)       { self.modelUpdate() } } }
+    public var isHideOnMisclick: Bool        { didSet { if (oldValue != isHideOnMisclick)      { self.modelUpdate() } } }
+    public var isStickyGrid: Bool            { didSet { if (oldValue != isStickyGrid)          { self.modelUpdate() } } }
+    public var isShowWinTitleButtons: Bool   { didSet { if (oldValue != isShowWinTitleButtons) { self.modelUpdate() } } }
+    public var background: ColorHSBValue     { didSet { if (oldValue != background)            { self.modelUpdate() } } }
+    public var backgroundDark: ColorHSBValue { didSet { if (oldValue != backgroundDark)        { self.modelUpdate() } } }
+    public var winFrameViewMode: CGRect      { didSet { if (oldValue != winFrameViewMode)      { self.modelUpdate() } } }
+    public var winFrameEditMode: CGRect      { didSet { if (oldValue != winFrameEditMode)      { self.modelUpdate() } } }
 
     init(
         ID: ProfileID,
@@ -145,7 +145,7 @@ import SwiftUI
         lhs.title < rhs.title
     }
 
-    func modelUpdate() -> Bool {
+    @discardableResult func modelUpdate() -> Bool {
         ModelProfile.update(
             ModelProfile(
                 ID                   : self.ID,
@@ -165,7 +165,7 @@ import SwiftUI
         )
     }
 
-    func modelInsert() -> Bool {
+    @discardableResult func modelInsert() -> Bool {
         ModelProfile.insert(
             ModelProfile(
                 ID                   : self.ID,
@@ -207,7 +207,7 @@ import SwiftUI
         return result
     }
 
-    static func modelDelete(_ ID: ProfileID) -> Bool {
+    @discardableResult static func modelDelete(_ ID: ProfileID) -> Bool {
         ModelProfile.delete(ID: ID)
     }
 

@@ -13,21 +13,25 @@ extension Numeric {
         return self
     }
 
-    func progress(max: Self) -> Double where Self: BinaryInteger {
-        let result = Double(self) / Double(max)
-        return result.isNaN ? 0 : result.fixBounds(
-            min: 0.0,
-            max: 1.0
-        )
-    }
-
     func flexed(min: Self, max: Self) -> Self where Self: Comparable {
         Swift.max(min, Swift.min(max, self))
     }
 
 }
 
-extension Numeric where Self == Decimal {
+extension BinaryInteger {
+
+    func progress(begin: Self, end: Self) -> Double {
+        guard end > begin else { return 0 }
+        return ((Double(self) - Double(begin)) / (Double(end) - Double(begin))).fixBounds(
+            min: 0.0,
+            max: 1.0
+        )
+    }
+
+}
+
+extension Decimal {
 
     var double: Double {
         NSDecimalNumber(decimal: self).doubleValue

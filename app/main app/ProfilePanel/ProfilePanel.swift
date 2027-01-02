@@ -42,7 +42,7 @@ struct ProfilePanel: View {
                     selected: Binding<ProfileID>(
                         get: { self.appState.currentProfile.ID },
                         set: { value in
-                            _ = self.appState.profileSetCurrent(value, kind: .existing)
+                            self.appState.profileSetCurrent(value, kind: .existing)
                         }
                     ),
                     items: self.appState.profilesList,

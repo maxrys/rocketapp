@@ -96,7 +96,7 @@ struct ProfilePanelForAppend: View {
                 let cells = self.appState.cells
                 if !cells.isEmpty {
                     for (cellID, cellValue) in cells {
-                        _ = cellValue.modelInsert(cellID, profile.ID)
+                        cellValue.modelInsert(cellID, profile.ID)
                     }
                 }
             }

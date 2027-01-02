@@ -31,7 +31,8 @@ struct TaskAppsAudit {
 
                     let (cellID, cellValue) = cellID_cellValue_pair
                     let progress = index.progress(
-                        max: data.count - 1
+                        begin: 0,
+                        end: data.count - 1
                     )
 
                     let cellUpdater: (CellIDValue, AppValue, AppValue?, CellValuePath?) async -> Void = { cellID, appValueOld, appValueNew, keyPath in

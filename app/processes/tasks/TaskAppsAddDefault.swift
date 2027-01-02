@@ -41,7 +41,8 @@ struct TaskAppsAddDefault {
 
                     let (bundleID, cellAddress) = bundleID_cellAddress_pair
                     let progress = index.progress(
-                        max: count - 1
+                        begin: 0,
+                        end: count - 1
                     )
 
                     guard

@@ -87,7 +87,7 @@ import SwiftData
         return result
     }
 
-    @MainActor static func insert(_ item: SELF) -> Bool {
+    @MainActor @discardableResult static func insert(_ item: SELF) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             let fetchRequest = FetchDescriptor<SELF>(predicate: self.predicate(ID: item.id))
@@ -102,7 +102,7 @@ import SwiftData
         return false
     }
 
-    @MainActor static func update(_ item: SELF, autoInsert: Bool = false) -> Bool {
+    @MainActor @discardableResult static func update(_ item: SELF, autoInsert: Bool = false) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             let fetchRequest = FetchDescriptor<SELF>(predicate: self.predicate(ID: item.id))
@@ -130,7 +130,7 @@ import SwiftData
         return false
     }
 
-    @MainActor static func delete(ID: ProfileID) -> Bool {
+    @MainActor @discardableResult static func delete(ID: ProfileID) -> Bool {
         do {
             let modelContext = ModelContainer.shared.mainContext
             try modelContext.delete(
@@ -140,7 +140,7 @@ import SwiftData
                 )
             )
             /* cascade */
-            _ = ModelCell.delete(
+            ModelCell.delete(
                 profileID: ID
             )
             return true

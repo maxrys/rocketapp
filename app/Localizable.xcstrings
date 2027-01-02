@@ -566,28 +566,6 @@
         }
       }
     },
-    "Sticky Grid" : {
-      "localizations" : {
-        "be-BY" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ліпкая сетка"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Липкая сетка"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Липка сітка"
-          }
-        }
-      }
-    },
     "support" : {
       "localizations" : {
         "be-BY" : {

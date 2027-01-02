@@ -23,7 +23,7 @@ extension NSWindow {
         if let window = Self.get(ID) {
             if (window.isVisible) {
                 let steps: UInt = 10
-                _ = Timer.Custom(
+                Timer.Custom(
                     repeats: .count(steps),
                     delay: 0.01,
                     onTick: { timer in

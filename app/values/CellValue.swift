@@ -11,7 +11,7 @@ enum CellValue: Equatable {
     case main(AppValue)
     case mini(CellMiniGridValue)
 
-    func modelInsert(_ cellID: CellIDValue, _ profileID: ProfileID) -> Bool {
+    @discardableResult func modelInsert(_ cellID: CellIDValue, _ profileID: ProfileID) -> Bool {
         var result = true
         switch self {
 
@@ -39,7 +39,7 @@ enum CellValue: Equatable {
         return result
     }
 
-    static func modelDelete(_ cellID: CellIDValue, _ profileID: ProfileID) -> Bool {
+    @discardableResult static func modelDelete(_ cellID: CellIDValue, _ profileID: ProfileID) -> Bool {
         ModelCell.delete(IDs: [
             CellAddressValue(cellID: cellID, sector: 0).raw,
             CellAddressValue(cellID: cellID, sector: 1).raw,

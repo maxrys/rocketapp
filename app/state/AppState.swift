@@ -16,6 +16,8 @@ import SwiftData
         case existing    = "Existing"
     }
 
+    static public let shared = AppState()
+
     public private(set) var currentProfile: ProfileValue!
 
     private var profiles: [
@@ -41,9 +43,7 @@ import SwiftData
         }
     }
 
-    static let shared = AppState()
-
-    private init() {
+    private init() { /* singletone */
         self.profiles = ProfileValue.modelSelectAll()
         self.profileFindAndActivate(isOnInit: true)
     }
@@ -80,7 +80,7 @@ import SwiftData
         NSApp.terminate(nil)
     }
 
-    func profileSetCurrent(
+    @discardableResult func profileSetCurrent(
         _ ID: ProfileID,
         isOnInit: Bool = false,
         isReloadCells: Bool = true,
@@ -142,7 +142,7 @@ import SwiftData
             case .main, .mini:
                 self.cells[cellID] = cellValue
                 Task {
-                    _ = cellValue.modelInsert(cellID, self.currentProfile.ID)
+                    cellValue.modelInsert(cellID, self.currentProfile.ID)
                 }
         }
     }
@@ -150,7 +150,7 @@ import SwiftData
     func cellValueDelete(_ cellID: CellIDValue) {
         self.cells[cellID] = nil
         Task {
-            _ = CellValue.modelDelete(cellID, self.currentProfile.ID)
+            CellValue.modelDelete(cellID, self.currentProfile.ID)
         }
     }
 
