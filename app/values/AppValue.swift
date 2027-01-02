@@ -6,7 +6,7 @@
 import AppKit
 import UniformTypeIdentifiers
 
-nonisolated struct AppValue: Equatable, Codable, Hashable {
+@MainActor struct AppValue: Equatable, Codable, Hashable {
 
     static let APP_NO_ICON = NSImage(named: "AppNoIcon")!
     static let ICON_RENDER_SIZE = CGSize(width: 200, height: 200)
@@ -95,7 +95,7 @@ nonisolated struct AppValue: Equatable, Codable, Hashable {
         return nil
     }
 
-    @MainActor static func fromDialog() -> Self? {
+    static func fromDialog() -> Self? {
         let openPanel = NSOpenPanel()
         openPanel.allowsMultipleSelection = false
         openPanel.canChooseFiles = true

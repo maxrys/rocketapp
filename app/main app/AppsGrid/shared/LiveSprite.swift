@@ -11,7 +11,7 @@ class LiveSprite: SKSpriteNode {
 
         private var references: [WeakValue<LiveSprite>] = []
 
-        @MainActor public private(set) var nodes: [LiveSprite] {
+        public private(set) var nodes: [LiveSprite] {
             get { self.references.compactMap(\.value) }
             set { self.references = newValue.map(WeakValue<LiveSprite>.init) }
         }

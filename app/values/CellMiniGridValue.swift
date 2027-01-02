@@ -3,7 +3,7 @@
 /* ### Copyright © 2026—2027 Maxim Rysevets. All rights reserved. ### */
 /* ################################################################## */
 
-nonisolated struct CellMiniGridValue: Equatable {
+@MainActor struct CellMiniGridValue: Equatable {
 
     public var cell1: AppValue?
     public var cell2: AppValue?

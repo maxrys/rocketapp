@@ -8,7 +8,7 @@ struct CellIDValue: Equatable, Hashable, Codable {
     typealias Index = UInt8
     typealias Raw = UInt16
 
-    static public var zero = CellIDValue(
+    static public let zero = CellIDValue(
         rowNum: 0,
         colNum: 0
     )
